@@ -198,7 +198,7 @@ body.lock{overflow:hidden}
 
 <main id="inicio">
   <section class="hero">
-    <img src="https://delascari-ucg3yuly.manus.space/images/hero-delascari-reference.png" alt="Delas Carioca Moda Feminina: manequim usando vestido verde em ambiente tropical elegante">
+    <img src="images/hero-delascari-reference.png" alt="Delas Carioca Moda Feminina: manequim usando vestido verde em ambiente tropical elegante">
     <a class="btn gold go" href="#colecao">Conheça nossa coleção <svg class="ico"><use href="#arrow"/></svg></a>
   </section>
 
@@ -213,13 +213,35 @@ body.lock{overflow:hidden}
       <div><h2>Novidades com <em>essência</em></h2><p>Um novo olhar sobre o que você já ama vestir.</p></div>
       <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid">
+      <div class="card" data-id="p0" data-cat="Professor" data-price="para isto não tem preço" data-color="Verde-oliva" data-sizes="P,M,G" data-desc="Existem certas coisas que o dinheiro não compra. Para todas as outras existe Marcial Daltro. professor" role="button" tabindex="0">
+        <div class="ph"><span class="new">Novidade</span><img src="images/professor.jpg" alt="Professor sorrindo diante de um quadro branco" loading="lazy"><button class="heart" data-f="p0" aria-label="Favoritar"><svg class="ico"><use href="#heart"/></svg></button></div>
+        <div class="meta"><h3>O MELHOR PROFESSOR DO MUNDO</h3><span class="pr"></span></div>
+        <div class="sub"><span>Verde-oliva · P / M / G</span><u>Ver peça</u></div>
+      </div>
+      <div class="card" data-id="p1" data-cat="Vestidos" data-price="R$ 150,00" data-color="Verde-oliva" data-sizes="P,M,G,GG" data-desc="Vestido longo verde-oliva, com detalhes ornamentais dourados, alças finas e saia fluida. Ideal para ocasiões especiais, com sandálias delicadas e acessórios discretos." role="button" tabindex="0">
+        <div class="ph"><span class="new">Novidade</span><img src="images/encanto-de-oliva.png" alt="Vestido longo verde-oliva com bordados dourados" loading="lazy"><button class="heart" data-f="p1" aria-label="Favoritar"><svg class="ico"><use href="#heart"/></svg></button></div>
+        <div class="meta"><h3>Encanto de Oliva</h3><span class="pr">R$ 150,00</span></div>
+        <div class="sub"><span>Verde-oliva · P / M / G / GG</span><u>Ver peça</u></div>
+      </div>
+      <div class="card" data-id="p2" data-cat="Vestidos" data-price="R$ 179,00" data-color="Marfim" data-sizes="P,M,G" data-desc="Fundo creme com delicadas flores vermelhas, trazendo uma proposta romântica e feminina. Uma peça leve, charmosa e cheia de personalidade. " role="button" tabindex="0">
+        <div class="ph"><img src="images/Romance-floral.jpeg" alt="Blusa marfim combinada com saia oliva" loading="lazy"><button class="heart" data-f="p2" aria-label="Favoritar"><svg class="ico"><use href="#heart"/></svg></button></div>
+        <div class="meta"><h3>Romance Floral</h3><span class="pr">R$ 179,00</span></div>
+        <div class="sub"><span>Marfim · P / M / G</span><u>Ver peça</u></div>
+      </div>
+    </div>
     <p class="empty" id="empty"></p>
   </div></section>
 
   <section class="sec look" id="lookbook"><div class="wrap">
     <div class="top"><div><h2>Do cotidiano aos <em>encontros especiais</em></h2><p>Inspirações para montar o seu look.</p></div></div>
-    <div class="mos" id="mos"></div>
+    <div class="mos" id="mos">
+      <button class="a" data-n="Verão em detalhes" data-desc="Acessórios naturais e tons terrosos para um dia leve." aria-label="Ampliar: Verão em detalhes"><img src="images/hero-fashion.jpg" alt="Verão em detalhes" loading="lazy"></button>
+      <button class="" data-n="Frescor tropical" data-desc="Chapéu de palha, folhas e pele iluminada pelo sol." aria-label="Ampliar: Frescor tropical"><img src="images/fresco-tropical.jpg" alt="Frescor tropical" loading="lazy"></button>
+      <button class="" data-n="Look dourado" data-desc="Blusa em tom mel com calça pantalona marfim." aria-label="Ampliar: Look dourado"><img src="images/dourado2.png" alt="Look dourado" loading="lazy"></button>
+      <button class="a" data-n="Azul que dança" data-desc="Listras azuis e movimento para dias de brisa." aria-label="Ampliar: Azul que dança"><img src="images/dourado.jpg" alt="Azul que dança" loading="lazy"></button>
+      <button class="b" data-n="Branco atemporal" data-desc="Vestido marfim bordado, simples e sofisticado." aria-label="Ampliar: Branco atemporal"><img src="images/brancorosa.png" alt="Branco atemporal" loading="lazy"></button>
+    </div>
   </div></section>
 
   <section class="ess" id="essencia"><div class="wrap">
@@ -265,16 +287,10 @@ body.lock{overflow:hidden}
 
 <script>
 const IG = "delascarioca"; // troque pelo @ real (sem @)
-const WA = "5521999999999"; // WhatsApp com DDI+DDD, só números
-const B = "https://delascari-ucg3yuly.manus.space/";
-const P = [
- {id:"p0",n:"O MELHOR PROFESSOR DO MUNDO",pr:"para isto não tem preço",c:"Verde-oliva",s:["P","M","G"],img:B+"professor.jpg",cat:"Destaque",nw:1,d:"Uma homenagem a quem inspira, ensina e transforma. Peça de destaque da coleção."},
- {id:"p1",n:"Encanto de Oliva",pr:"R$ 150,00",c:"Verde-oliva",s:["P","M","G","GG"],img:B+"images/encanto-de-oliva.png",cat:"Vestidos",nw:1,d:"Vestido longo verde-oliva, com detalhes ornamentais dourados, alças finas e saia fluida. Ideal para ocasiões especiais, com sandálias delicadas e acessórios discretos."},
- {id:"p2",n:"Blusa Maré",pr:"R$ 179,00",c:"Marfim",s:["P","M","G"],img:B+"images/look-ivory.jpg",cat:"Blusas",nw:0,d:"Blusa marfim de mangas delicadas, leve e versátil. Combina com saia oliva para um look editorial, do cotidiano aos encontros especiais."}
-];
-/* Lookbook: salve suas fotos como images/galeria-1.jpg ... galeria-5.jpg */
-const FB=[B+"images/look-ivory.jpg",B+"images/hero-fashion.jpg",B+"images/encanto-de-oliva.png"];
-const G=[["Verão em detalhes","a"],["Frescor tropical",""],["Look dourado",""],["Azul que dança","a"],["Branco atemporal","b"]];
+const WA = "5521994756740"; // WhatsApp com DDI+DDD, só números
+/* Os dados abaixo são lidos do HTML (cards e fotos ficam no HTML, com <img src="images/..."> ) */
+const P=[...document.querySelectorAll("#grid .card")].map((el,i)=>{el.dataset.i=i;return{id:el.dataset.id,n:el.querySelector("h3").textContent,pr:el.dataset.price,c:el.dataset.color,s:el.dataset.sizes.split(","),img:el.querySelector(".ph img").getAttribute("src"),cat:el.dataset.cat,d:el.dataset.desc}});
+const G=[...document.querySelectorAll("#mos button")].map(b=>({n:b.dataset.n,d:b.dataset.desc,img:b.querySelector("img").getAttribute("src")}));
 
 const $=s=>document.querySelector(s), ic=n=>`<svg class="ico"><use href="#${n}"/></svg>`;
 const ig=`https://ig.me/m/${IG}`;
@@ -288,11 +304,6 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clea
 let cat="Todas",onlyFav=false;
 const cats=["Todas",...new Set(P.map(p=>p.cat))];
 $("#chips").innerHTML=cats.map(c=>`<button data-c="${c}" class="${c==="Todas"?"on":""}">${c}</button>`).join("");
-$("#grid").innerHTML=P.map((p,i)=>`<div class="card" data-i="${i}" data-cat="${p.cat}" role="button" tabindex="0" aria-label="Ver ${p.n}">
- <div class="ph">${p.nw?'<span class="new">Novidade</span>':''}<img src="${p.img}" alt="${p.n}" loading="lazy">
- <button class="heart" data-f="${p.id}" aria-label="Favoritar ${p.n}">${ic("heart")}</button></div>
- <div class="meta"><h3>${p.n}</h3><span class="pr">${/^R/.test(p.pr)?p.pr:""}</span></div>
- <div class="sub"><span>${p.c} · ${p.s.join(" / ")}</span><u>Ver peça</u></div></div>`).join("");
 function paint(){
   let n=0;document.querySelectorAll(".card").forEach(el=>{
     const p=P[el.dataset.i],ok=(cat==="Todas"||p.cat===cat)&&(!onlyFav||fav.includes(p.id));
@@ -312,15 +323,13 @@ $("#grid").onclick=e=>{
 $("#grid").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("card")){e.preventDefault();open("p",+e.target.dataset.i)}};
 
 /* Lookbook */
-$("#mos").innerHTML=G.map((g,i)=>`<button class="${g[1]}" data-n="${g[0]}" aria-label="Ampliar: ${g[0]}"><img src="images/galeria-${i+1}.jpg" alt="${g[0]}" loading="lazy"></button>`).join("");
-document.querySelectorAll("#mos img").forEach((im,i)=>{im.onerror=function(){this.onerror=null;this.src=FB[i%FB.length]};im.parentNode.onclick=()=>open("g",i)});
+document.querySelectorAll("#mos button").forEach((b,i)=>b.onclick=()=>open("g",i));
 
 /* Modal */
 const M=$("#modal");let cur={t:"p",i:0},sz=null,last=null;
 function info(t,i){
   if(t==="p"){const p=P[i];return{img:p.img,a:p.n,c:p.cat+" · Delas Carioca",t:p.n,p:p.pr,d:p.d,s:p.s}}
-  const im=document.querySelectorAll("#mos img")[i];
-  return{img:im.currentSrc||im.src,a:G[i][0],c:"Inspiração · Delas Carioca",t:G[i][0],p:"",d:"Gostou do estilo? Fale com a gente e encontre peças parecidas para o seu momento.",s:null}}
+  const g=G[i];return{img:g.img,a:g.n,c:"Inspiração · Delas Carioca",t:g.n,p:"",d:(g.d||"")+" Gostou do estilo? Fale com a gente e encontre peças parecidas.",s:null}}
 function fill(){
   const d=info(cur.t,cur.i);sz=null;
   $("#mI").src=d.img;$("#mI").alt=d.a;$("#mC").textContent=d.c;$("#mT").textContent=d.t;
