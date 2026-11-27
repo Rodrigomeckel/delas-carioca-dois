@@ -17,11 +17,12 @@
   --arch:999px 999px 16px 16px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:5.6rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:var(--sans);background:var(--ivory);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a,.card{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .wrap{width:min(1200px,calc(100% - 2.5rem));margin:0 auto}
 .ico{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -34,7 +35,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;letter-spacin
 .btn.dark{background:var(--olive);color:var(--ivory)}
 
 /* Header flutuante */
-header{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
+header{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;z-index:50;pointer-events:none}
 .bar{pointer-events:auto;width:min(1120px,calc(100% - 1.6rem));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem .7rem .6rem 1.4rem;border-radius:99px;background:rgba(22,36,26,.55);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);color:var(--ivory);border:1px solid rgba(255,255,255,.12);transition:background .3s}
 header.solid .bar{background:rgba(22,36,26,.88)}
 .logo{display:inline-flex;align-items:center;gap:.55rem}
@@ -177,6 +178,147 @@ footer a:hover{color:var(--gold)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 body.lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ============ Responsividade (celular e tablet) ============ */
+.fav.menu{display:none}
+.mnav{display:none}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,3.6vw,1.5rem);color:var(--gold);margin:0;line-height:1.35}
+.card h3,.card .sub span{overflow-wrap:anywhere}
+.card:active .ph{transform:scale(.985)}
+.card .ph{transition:transform .2s}
+.btn:active{transform:scale(.97)}
+
+/* Sem efeitos de "hover" presos em telas de toque */
+@media(hover:none){
+  .btn:hover,.heart:hover,.x:hover,.wa:hover{transform:none}
+  .card:hover .ph img,.mos button:hover img{transform:none}
+  .hero .go:hover{transform:translateX(-50%)}
+}
+
+/* Tablet */
+@media(max-width:1000px){
+  .sec{padding:5rem 0}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2.2rem 1.4rem}
+  .fg{grid-template-columns:1.2fr 1fr 1fr;gap:2rem}
+}
+
+/* Celular */
+@media(max-width:760px){
+  .wrap{width:min(1200px,calc(100% - 2rem))}
+
+  /* Cabeçalho + menu */
+  header{top:calc(10px + env(safe-area-inset-top,0px))}
+  .bar{width:calc(100% - 1.2rem);padding:.4rem .45rem .4rem 1rem;gap:.5rem}
+  .logo .palm{width:24px;height:29px}
+  .logo b{font-size:1.6rem}
+  .logo small{font-size:.44rem}
+  .fav{width:44px;height:44px}
+  .fav b{top:5px;right:4px}
+  .bar .btn{padding:.65rem 1rem;font-size:.8rem;min-height:44px}
+  .fav.menu{display:grid}
+  .bar .btn{display:inline-flex}
+  header.menu-open .bar{background:rgba(22,36,26,.92)}
+  .bar .right{gap:.2rem}
+  .mnav{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:calc(100% - 1.2rem);pointer-events:auto;flex-direction:column;padding:.5rem;border-radius:26px;background:rgba(22,36,26,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);color:var(--ivory);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .mnav:not([hidden]){display:flex;animation:drop .25s ease both}
+  .mnav a{padding:.95rem 1.2rem;border-radius:18px;font-family:var(--serif);font-size:1.3rem;font-weight:300}
+  .mnav a:active{background:rgba(255,255,255,.1)}
+  @keyframes drop{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+  /* Hero */
+  .hero{padding-top:calc(4.4rem + env(safe-area-inset-top,0px))}
+  .hero .go{padding:1.15rem 1rem;font-size:.95rem;background:var(--gold)}
+
+  /* Valores */
+  .values .wrap{padding:1.4rem 0;font-size:1rem;align-items:flex-start}
+
+  /* Seções */
+  .sec{padding:3.6rem 0}
+  .top{gap:1.3rem;margin-bottom:1.8rem}
+  .top h2{font-size:clamp(2rem,9.2vw,2.6rem)}
+  .top p{margin-top:.7rem;font-size:.95rem}
+
+  /* Filtros em uma linha rolável */
+  .chips{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;margin:0 -1rem;padding:.15rem 1rem;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none;white-space:nowrap;min-height:44px;padding:.55rem 1.2rem;font-size:.88rem;scroll-snap-align:start}
+
+  /* Vitrine: 2 colunas */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem .9rem}
+  .card .ph{aspect-ratio:3/4.1}
+  .new{top:.8rem;font-size:.6rem;padding:.25rem .6rem}
+  .heart{width:40px;height:40px;bottom:.6rem;right:.6rem}
+  .card .meta{flex-direction:column;gap:.15rem;padding:.8rem .2rem 0}
+  .card h3{font-size:1.08rem}
+  .card .pr{font-size:.86rem}
+  .card .sub{flex-direction:column;gap:.15rem;padding:.2rem .2rem 0;font-size:.74rem}
+
+  /* Lookbook sem buracos */
+  .mos{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,44vw,230px);gap:.7rem}
+  .mos button{border-radius:16px}
+  .mos .b,.mos button:nth-child(4){grid-column:span 2;grid-row:span 1}
+  .mos .a{grid-row:span 2}
+  .mos button:nth-child(4){grid-row:span 1}
+  .mos button::after{left:.6rem;bottom:.6rem;font-size:.7rem;padding:.3rem .65rem;max-width:calc(100% - 1.2rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* Essência */
+  .ess{padding:4.2rem 0}
+  .ess .tag{margin-bottom:1.3rem}
+  .ess h2{font-size:clamp(1.95rem,9vw,2.6rem);margin-bottom:1.4rem}
+  .ess p{font-size:.96rem;margin-bottom:1.8rem}
+
+  /* Contato */
+  .cta{padding:3rem 0 3.4rem}
+  .cta .box{flex-direction:column;align-items:stretch;text-align:center;gap:1.6rem;padding:2.2rem 1.4rem;border-radius:28px}
+  .cta h2{font-size:clamp(1.7rem,7.4vw,2.2rem);max-width:none}
+  .cta .btn{justify-content:center;width:100%;min-height:52px}
+
+  /* Rodapé */
+  footer{padding:3rem 0 calc(6rem + env(safe-area-inset-bottom,0px))}
+  .fg{grid-template-columns:1fr 1fr;gap:2rem 1.2rem}
+  .fg>:first-child{grid-column:1/-1}
+  footer ul{gap:.2rem}
+  footer li a{display:inline-block;padding:.45rem 0}
+  .cp{flex-direction:column;gap:.4rem;margin-top:2rem;text-align:left}
+
+  /* Modal como folha inferior */
+  .modal{align-items:end;padding:0}
+  .dlg{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh;height:auto;overflow:hidden;border-radius:26px 26px 0 0;transform:translateY(100%)}
+  .dlg::before{content:"";position:absolute;top:8px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:4px;background:rgba(255,255,255,.75);z-index:3}
+  .dlg .pic{flex:none;min-height:0;aspect-ratio:auto;height:min(46vw,34vh);height:min(46vw,34dvh)}
+  .dlg .tx{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:1.3rem 1.2rem calc(1.4rem + env(safe-area-inset-bottom,0px))}
+  .dlg .pic img{object-position:center 20%}
+  .dlg h3{font-size:1.8rem;margin:.35rem 0 .4rem}
+  .dlg .d{margin-top:.9rem;font-size:.92rem}
+  .dlg .lb{margin:1.2rem 0 .6rem}
+  .sz button{min-width:50px;height:46px;font-size:.9rem}
+  .dlg .msg{margin-top:1.1rem}
+  .dlg .buy{margin-top:1.2rem;min-height:52px}
+  .dlg .pg{margin-top:.6rem}
+  .dlg .pg button{padding:.9rem .4rem;font-size:.9rem;min-height:44px}
+  .x{top:.9rem;right:.8rem;width:44px;height:44px}
+
+  /* Toast e WhatsApp */
+  .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 2rem);border-radius:18px;line-height:1.35}
+}
+
+/* Celulares bem estreitos: vitrine em 1 coluna */
+@media(max-width:340px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .logo small{display:none}
+}
+
+/* Celular deitado */
+@media(max-width:900px) and (orientation:landscape) and (max-height:520px){
+  header{position:absolute}
+  .hero{padding-top:4.2rem}
+  .sec,.ess{padding:3rem 0}
+  .modal{align-items:center;padding:.6rem}
+  .dlg{display:grid;grid-template-columns:.9fr 1.1fr;max-height:100%;height:calc(100vh - 1.2rem);height:calc(100dvh - 1.2rem);border-radius:22px;transform:translateY(24px)}
+  .dlg::before{display:none}
+  .dlg .pic{height:auto;min-height:0}
+  .dlg .tx{padding:1.2rem 1.4rem;overflow-y:auto}
+}
 </style>
 </head>
 <body>
@@ -186,6 +328,7 @@ body.lock{overflow:hidden}
   <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-9.200-9.400C1.700 7.300 3.700 4 7 4c2 0 3.900 1.100 5 3 1.100-1.900 3-3 5-3 3.300 0 5.300 3.300 4.200 6.600C19.500 15.400 12 20 12 20Z"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
   <symbol id="insta" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
   <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15M5 19 14 10"/></symbol>
   <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.800 2.200 6.400 7 7-4.800.6-6.400 2.200-7 7-.6-4.800-2.200-6.400-7-7 4.800-.6 6.400-2.200 7-7Z"/></symbol>
@@ -198,13 +341,15 @@ body.lock{overflow:hidden}
     <div class="right">
       <button class="fav" id="favBtn" aria-label="Ver favoritos"><svg class="ico"><use href="#heart"/></svg><b id="favN">0</b></button>
       <a class="btn gold" id="igTop" href="#" target="_blank" rel="noopener">Direct</a>
+      <button class="fav menu" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><svg class="ico"><use href="#menu"/></svg></button>
     </div>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Menu" hidden><a href="#colecao">Coleção</a><a href="#lookbook">Lookbook</a><a href="#essencia">Nossa essência</a><a href="#contato">Contato</a></nav>
 </header>
 
 <main id="inicio">
   <section class="hero">
-    <img src="images/hero-delascari-reference.png" alt="Delas Carioca Moda Feminina: manequim usando vestido verde em ambiente tropical elegante">
+    <img fetchpriority="high" src="images/hero-delascari-reference.png" alt="Delas Carioca Moda Feminina: manequim usando vestido verde em ambiente tropical elegante">
     <a class="btn gold go" href="#colecao">Conheça nossa coleção <svg class="ico"><use href="#arrow"/></svg></a>
   </section>
 
@@ -254,7 +399,7 @@ body.lock{overflow:hidden}
     <span class="tag">Mais do que vestir</span>
     <h2>Um jeito leve de ser <em>você.</em></h2>
     <p>A Delas Carioca é um convite a vestir sua personalidade. Ao encontro da elegância com a naturalidade, da feminilidade com a liberdade. Com inspiração tropical e olhar atemporal, celebramos mulheres que fazem presença sem deixar de ser essência.</p>
-    <p style="font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--gold);margin:0">O sol na pele. A brisa no caminho. A elegância de ser quem se é.</p>
+    <p class="quote">O sol na pele. A brisa no caminho. A elegância de ser quem se é.</p>
   </div></section>
 
   <section class="cta" id="contato"><div class="wrap"><div class="box">
@@ -373,6 +518,23 @@ $("#mB").addEventListener("click",e=>{
   if(d.s&&!sz){e.preventDefault();toast("Escolha um tamanho para continuar.");return}
   try{navigator.clipboard.writeText(msgOf(d));toast("Mensagem copiada. Cole no Direct para enviar.")}catch(x){}});
 $("#mW").addEventListener("click",e=>{if(info(cur.t,cur.i).s&&!sz){e.preventDefault();toast("Escolha um tamanho para continuar.")}});
+
+/* Menu mobile */
+const mb=$("#menuBtn"),mn=$("#mnav");
+function menu(o){mn.hidden=!o;mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");mb.querySelector("use").setAttribute("href",o?"#x":"#menu");$("#hd").classList.toggle("menu-open",o)}
+mb.onclick=()=>menu(mn.hidden);
+mn.onclick=e=>{if(e.target.closest("a"))menu(false)};
+document.addEventListener("click",e=>{if(!mn.hidden&&!e.target.closest("#hd"))menu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!mn.hidden){menu(false);mb.focus()}});
+matchMedia("(min-width:761px)").addEventListener("change",e=>{if(e.matches)menu(false)});
+$("#favBtn").addEventListener("click",()=>menu(false));
+
+/* Deslizar a foto no celular: esquerda/direita troca a peça, para baixo fecha */
+(()=>{let x=0,y=0,on=false;const pic=document.querySelector(".dlg .pic");
+  pic.addEventListener("touchstart",e=>{const t=e.changedTouches[0];x=t.clientX;y=t.clientY;on=true},{passive:true});
+  pic.addEventListener("touchend",e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)step(dx<0?1:-1);
+    else if(dy>90&&Math.abs(dy)>Math.abs(dx)*1.4)close()},{passive:true})})();
 
 addEventListener("scroll",()=>$("#hd").classList.toggle("solid",scrollY>40),{passive:true});
 paint();
