@@ -157,6 +157,12 @@ footer a:hover{color:var(--gold)}
 .sz button:hover{border-color:var(--olive)}
 .sz button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:var(--ivory)}
 .dlg .buy{width:100%;justify-content:center;margin-top:1.6rem}
+.dlg .msg{margin-top:1.4rem;padding:.9rem 1.1rem;border-radius:16px;background:var(--sand);font-size:.84rem;color:var(--ink)}
+.dlg .msg small{display:block;font-size:.72rem;color:var(--moss);margin-bottom:.3rem}
+.dlg .buy+.buy{margin-top:.6rem}
+.dlg .buy.wpp{background:transparent;color:#128c4a;border:1px solid #25d366}
+.dlg .buy.wpp:hover{background:#25d366;color:#fff}
+.dlg .buy.wpp .ico{stroke:none}
 .dlg .nt{margin-top:.9rem;font-size:.72rem;color:var(--moss)}
 .dlg .pg{display:flex;justify-content:space-between;margin-top:1.2rem;font-size:.8rem;color:var(--moss)}
 .dlg .pg button:hover{color:var(--olive)}
@@ -276,7 +282,9 @@ body.lock{overflow:hidden}
       <p class="pr" id="mP"></p>
       <p class="d" id="mD"></p>
       <div id="mSz"><p class="lb">Escolha seu tamanho</p><div class="sz" id="mS" role="group" aria-label="Tamanhos"></div></div>
+      <div class="msg"><small>Sua mensagem</small><span id="mMsg"></span></div>
       <a class="btn dark buy" id="mB" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#insta"/></svg>Consultar e comprar pelo Direct</a>
+      <a class="btn dark buy wpp" id="mW" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</a>
       <p class="nt">Peça, fotografia e preço de demonstração. Disponibilidade a confirmar.</p>
       <div class="pg"><button id="mPrev">‹ Anterior</button><button id="mNext">Próxima ›</button></div>
     </div>
@@ -286,7 +294,7 @@ body.lock{overflow:hidden}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const IG = "delascarioca"; // troque pelo @ real (sem @)
+const IG = "use_delascarioca"; // Instagram da loja (sem @)
 const WA = "552199999-9999"; // WhatsApp com DDI+DDD, só números
 /* Os dados abaixo são lidos do HTML (cards e fotos ficam no HTML, com <img src="images/..."> ) */
 const P=[...document.querySelectorAll("#grid .card")].map((el,i)=>{el.dataset.i=i;return{id:el.dataset.id,n:el.querySelector("h3").textContent,pr:el.dataset.price,c:el.dataset.color,s:el.dataset.sizes.split(","),img:el.querySelector(".ph img").getAttribute("src"),cat:el.dataset.cat,d:el.dataset.desc}});
@@ -336,8 +344,18 @@ function fill(){
   $("#mP").textContent=d.p;$("#mP").style.display=d.p?"block":"none";$("#mD").textContent=d.d;
   $("#mSz").style.display=d.s?"block":"none";
   const s=$("#mS");s.innerHTML="";(d.s||[]).forEach(z=>{const b=document.createElement("button");b.textContent=z;b.setAttribute("aria-pressed","false");
-    b.onclick=()=>{sz=z;s.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};s.appendChild(b)});
-  $("#mB").href=ig;
+    b.onclick=()=>{sz=z;s.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));refresh()};s.appendChild(b)});
+  $("#mB").href=ig;refresh();
+}
+/* Mensagem pronta: muda conforme a peça e o tamanho escolhido */
+function msgOf(d){
+  if(!d.s)return `Olá! Gostei do look "${d.t}". Podem me ajudar a encontrar peças parecidas?`;
+  const preco=/^R/.test(d.p)?` (${d.p})`:"";
+  return `Olá! Tenho interesse na peça "${d.t}"${preco}, tamanho ${sz}. Ainda está disponível?`}
+function refresh(){
+  const d=info(cur.t,cur.i),ok=!d.s||sz;
+  $("#mMsg").textContent=ok?msgOf(d):"Escolha um tamanho para montar a sua mensagem.";
+  $("#mW").href=ok?`https://wa.me/${WA}?text=${encodeURIComponent(msgOf(d))}`:"#";
 }
 function open(t,i){cur={t,i};fill();last=document.activeElement;M.classList.add("open");M.setAttribute("aria-hidden","false");document.body.classList.add("lock");setTimeout(()=>$("#mX").focus(),60)}
 function close(){M.classList.remove("open");M.setAttribute("aria-hidden","true");document.body.classList.remove("lock");last&&last.focus()}
@@ -353,8 +371,8 @@ document.addEventListener("keydown",e=>{
 $("#mB").addEventListener("click",e=>{
   const d=info(cur.t,cur.i);
   if(d.s&&!sz){e.preventDefault();toast("Escolha um tamanho para continuar.");return}
-  const m=d.s?`Olá! Tenho interesse na peça "${d.t}", tamanho ${sz}. Ainda está disponível?`:`Olá! Gostei do look "${d.t}". Podem me ajudar?`;
-  try{navigator.clipboard.writeText(m);toast("Mensagem copiada. Cole no Direct para enviar.")}catch(x){}});
+  try{navigator.clipboard.writeText(msgOf(d));toast("Mensagem copiada. Cole no Direct para enviar.")}catch(x){}});
+$("#mW").addEventListener("click",e=>{if(info(cur.t,cur.i).s&&!sz){e.preventDefault();toast("Escolha um tamanho para continuar.")}});
 
 addEventListener("scroll",()=>$("#hd").classList.toggle("solid",scrollY>40),{passive:true});
 paint();
