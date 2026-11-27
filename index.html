@@ -236,11 +236,11 @@ body.lock{overflow:hidden}
   <section class="sec look" id="lookbook"><div class="wrap">
     <div class="top"><div><h2>Do cotidiano aos <em>encontros especiais</em></h2><p>Inspirações para montar o seu look.</p></div></div>
     <div class="mos" id="mos">
-      <button class="a" data-n="Verão em detalhes" data-desc="Acessórios naturais e tons terrosos para um dia leve." aria-label="Ampliar: Verão em detalhes"><img src="images/hero-fashion.jpg" alt="Verão em detalhes" loading="lazy"></button>
+      <button class="a" data-n="Verão em detalhes" data-desc="Acessórios naturais e tons terrosos para um dia leve." aria-label="Ampliar: Verão em detalhes"><img src="images/brancorosa.png" alt="Verão em detalhes" loading="lazy"></button>
       <button class="" data-n="Frescor tropical" data-desc="Chapéu de palha, folhas e pele iluminada pelo sol." aria-label="Ampliar: Frescor tropical"><img src="images/fresco-tropical.jpg" alt="Frescor tropical" loading="lazy"></button>
       <button class="" data-n="Look dourado" data-desc="Blusa em tom mel com calça pantalona marfim." aria-label="Ampliar: Look dourado"><img src="images/dourado2.png" alt="Look dourado" loading="lazy"></button>
       <button class="a" data-n="Azul que dança" data-desc="Listras azuis e movimento para dias de brisa." aria-label="Ampliar: Azul que dança"><img src="images/dourado.jpg" alt="Azul que dança" loading="lazy"></button>
-      <button class="b" data-n="Branco atemporal" data-desc="Vestido marfim bordado, simples e sofisticado." aria-label="Ampliar: Branco atemporal"><img src="images/brancorosa.png" alt="Branco atemporal" loading="lazy"></button>
+      <button class="b" data-n="Branco atemporal" data-desc="Vestido marfim bordado, simples e sofisticado." aria-label="Ampliar: Branco atemporal"><img src="images/branco-atemporal.png" alt="Branco atemporal" loading="lazy"></button>
     </div>
   </div></section>
 
@@ -287,7 +287,7 @@ body.lock{overflow:hidden}
 
 <script>
 const IG = "delascarioca"; // troque pelo @ real (sem @)
-const WA = "5521994756740"; // WhatsApp com DDI+DDD, só números
+const WA = "552199999-9999"; // WhatsApp com DDI+DDD, só números
 /* Os dados abaixo são lidos do HTML (cards e fotos ficam no HTML, com <img src="images/..."> ) */
 const P=[...document.querySelectorAll("#grid .card")].map((el,i)=>{el.dataset.i=i;return{id:el.dataset.id,n:el.querySelector("h3").textContent,pr:el.dataset.price,c:el.dataset.color,s:el.dataset.sizes.split(","),img:el.querySelector(".ph img").getAttribute("src"),cat:el.dataset.cat,d:el.dataset.desc}});
 const G=[...document.querySelectorAll("#mos button")].map(b=>({n:b.dataset.n,d:b.dataset.desc,img:b.querySelector("img").getAttribute("src")}));
