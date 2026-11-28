@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16241a">
 <meta name="robots" content="noindex,nofollow">
 <title>Painel | Delas Carioca</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -71,6 +72,72 @@ textarea{resize:vertical}
 .act{display:flex;gap:.6rem;justify-content:flex-end;margin-top:.6rem}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--forest);color:var(--ivory);padding:.8rem 1.3rem;border-radius:99px;font-size:.85rem;z-index:99;max-width:92%}
 .toast.err{background:var(--red)}
+
+/* ====== MELHORIAS PARA CELULAR ====== */
+html{-webkit-text-size-adjust:100%}
+button,a{-webkit-tap-highlight-color:transparent}
+#tabs svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ghost.main{background:var(--olive);color:var(--ivory);border-color:var(--olive)}
+.mv{display:inline-flex;gap:.35rem}
+.cl{display:flex;justify-content:space-between;font-size:.7rem;color:var(--moss);margin-top:.4rem}
+.rk{display:grid;grid-template-columns:minmax(160px,2.2fr) repeat(5,minmax(56px,1fr)) auto;gap:.5rem;align-items:center;padding:.65rem .2rem;border-top:1px solid var(--line);font-size:.86rem}
+.rk.head{border-top:0;font-size:.72rem;font-weight:600;color:var(--moss);padding-top:0}
+.rk>span[data-l]::before{display:none}
+.rk .bb{height:6px;border-radius:9px;background:var(--gold);margin-top:5px;min-width:4px}
+@media(max-width:760px){
+  body{font-size:15px}
+  header{padding:.6rem .9rem;padding-top:calc(.6rem + env(safe-area-inset-top));flex-wrap:nowrap;gap:.5rem}
+  header .lg{flex:1;font-size:1.35rem}
+  header a,header .out{padding:.5rem .85rem;min-height:38px;display:inline-flex;align-items:center}
+  /* menu fixo embaixo, como um app */
+  #tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;flex:none;justify-content:space-around;gap:0;overflow:visible;background:var(--forest);border-top:1px solid rgba(255,255,255,.12);padding:.35rem .4rem calc(.35rem + env(safe-area-inset-bottom))}
+  #tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.45rem .2rem;border-radius:14px;font-size:.68rem;min-height:52px}
+  #tabs svg{display:block}
+  #tabs button.on{background:rgba(217,184,120,.16);color:var(--gold)}
+  main{width:calc(100% - 1.6rem);margin:1.1rem auto 0;padding-bottom:calc(6.5rem + env(safe-area-inset-bottom))}
+  .bar2{flex-direction:column;align-items:stretch;gap:.8rem;margin-bottom:1rem}
+  .bar2 h2{font-size:1.6rem}
+  .bar2 .pri,.bar2 select,#view>.pri{width:100%;min-height:48px}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:.6rem}
+  .kpi{padding:.85rem 1rem}.kpi:last-child{grid-column:1/-1}
+  .kpi b{font-size:1.7rem}
+  .panel{padding:1rem;border-radius:20px;margin-bottom:1rem}
+  .panel h3{font-size:1.2rem}
+  .chart{height:100px}
+  /* ranking vira cartões */
+  .rk.head{display:none}
+  .rk{grid-template-columns:repeat(5,1fr);gap:.6rem .3rem;padding:.9rem 0}
+  .rk .nm{grid-column:1/-1}
+  .rk>span[data-l]{text-align:center;font-weight:600;font-size:1rem}
+  .rk>span[data-l]::before{display:block;content:attr(data-l);font-size:.62rem;font-weight:500;color:var(--moss)}
+  .rk .ghost{grid-column:1/-1;min-height:40px}
+  /* peças: uma por linha, foto ao lado */
+  .cards{grid-template-columns:1fr;gap:.8rem}
+  .pc{display:grid;grid-template-columns:96px 1fr;gap:.15rem .85rem;padding:.8rem;align-items:start}
+  .pc>img{grid-row:1/4;width:96px;height:128px;aspect-ratio:auto;border-radius:14px}
+  .pc .in{display:contents}
+  .pc .in b{font-size:1rem;line-height:1.25;align-self:end}
+  .pc .in small{align-self:start}
+  .pc .row{grid-column:1/-1;margin-top:.6rem;gap:.5rem;display:flex;flex-wrap:wrap}
+  .pc .row .ghost{min-height:42px;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;padding:.45rem .8rem}
+  .pc .row .mv{flex:0 0 100%;display:flex}.pc .row .mv .ghost{flex:1}
+  /* formulários */
+  input[type=text],input[type=email],input[type=password],textarea,select{font-size:16px;padding:.8rem .9rem}
+  .imgf{grid-template-columns:80px 1fr;gap:.7rem}.imgf .pv{width:80px;height:106px}
+  .imgf .btn{width:100%;min-height:44px}
+  .chk{min-height:44px}.chk input{width:22px;height:22px}
+  /* janela de edição vira folha de baixo */
+  .modal{align-items:end;padding:0}
+  .dlg{width:100%;max-height:92vh;max-height:92dvh;border-radius:26px 26px 0 0;padding:1.2rem 1.1rem 0;display:flex;flex-direction:column;overflow:hidden}
+  .dlg h3{font-size:1.5rem;margin-bottom:.8rem;flex:none}
+  .dlg #mb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:.6rem}
+  .act{flex:none;margin:0 -1.1rem;padding:.8rem 1.1rem calc(.8rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--ivory)}
+  .act>*{flex:1;min-height:48px}
+  .set .pri{width:100%;min-height:48px}
+  .toast{bottom:calc(90px + env(safe-area-inset-bottom));border-radius:18px;text-align:center}
+  .lbox{padding:1.8rem 1.3rem}
+}
+@media(max-width:380px){.kpi b{font-size:1.5rem}.pc{grid-template-columns:84px 1fr}.pc>img{width:84px;height:112px}}
 </style>
 </head>
 <body>
@@ -89,7 +156,7 @@ textarea{resize:vertical}
 <div id="app" hidden>
   <header>
     <span class="lg">delas<small>PAINEL</small></span>
-    <nav id="tabs"><button data-t="resumo">Resumo</button><button data-t="pecas">Peças</button><button data-t="lookbook">Lookbook</button><button data-t="textos">Textos do site</button></nav>
+    <nav id="tabs"><button data-t="resumo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Resumo</span></button><button data-t="pecas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span>Peças</span></button><button data-t="lookbook"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg><span>Lookbook</span></button><button data-t="textos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Textos</span></button></nav>
     <a href="index.html" target="_blank" rel="noopener">Ver site ↗</a>
     <button class="out" id="out">Sair</button>
   </header>
@@ -214,9 +281,9 @@ function vResumo(){
   $("#view").innerHTML=`<div class="bar2"><h2>Resumo</h2><select id="days" style="width:auto">${[7,30,90].map(d=>`<option value="${d}" ${d===st.days?"selected":""}>Últimos ${d} dias</option>`).join("")}</select></div>
   <div class="kpis"><div class="kpi"><b>${total}</b><span>cliques em peças (total)</span></div><div class="kpi"><b>${sum("view")}</b><span>cliques no período</span></div>
   <div class="kpi"><b>${sum("whatsapp")}</b><span>foram para o WhatsApp</span></div><div class="kpi"><b>${sum("direct")}</b><span>foram para o Direct</span></div><div class="kpi"><b>${sum("cart")}</b><span>adicionadas à sacola</span></div></div>
-  <div class="panel"><h3>Cliques por dia</h3><div class="chart">${days.map(d=>`<i style="height:${Math.max(2,by[d]/dm*100)}%" data-t="${d.slice(8)}/${d.slice(5,7)}: ${by[d]}"></i>`).join("")}</div></div>
-  <div class="panel"><h3>Cliques por peça</h3><table><tr><th>Peça</th><th>Total</th><th>No período</th><th>WhatsApp</th><th>Direct</th><th>Sacola</th><th></th></tr>
-  ${rows.map(r=>`<tr><td><b>${esc(r.p.name)}</b>${r.p.active?"":' <small class="mute">(oculta)</small>'}<div class="bb" style="width:${r.v/mx*100}%"></div></td><td>${r.p.clicks}</td><td>${r.v}</td><td>${r.w}</td><td>${r.d}</td><td>${r.c}</td><td><button class="ghost del" data-a="reset" data-id="${r.p.id}">Zerar</button></td></tr>`).join("")||'<tr><td colspan="7" class="mute">Cadastre peças para ver os números.</td></tr>'}</table>
+  <div class="panel"><h3>Cliques por dia</h3><div class="chart">${days.map(d=>`<i style="height:${Math.max(2,by[d]/dm*100)}%" data-t="${d.slice(8)}/${d.slice(5,7)}: ${by[d]}"></i>`).join("")}</div><div class="cl"><span>${days[0].slice(8)}/${days[0].slice(5,7)}</span><span>hoje</span></div></div>
+  <div class="panel"><h3>Cliques por peça</h3><div class="rk head"><span>Peça</span><span>Total</span><span>Período</span><span>WhatsApp</span><span>Direct</span><span>Sacola</span><span></span></div>
+  ${rows.map(r=>`<div class="rk"><div class="nm"><b>${esc(r.p.name)}</b>${r.p.active?"":' <small class="mute">(oculta)</small>'}<div class="bb" style="width:${r.v/mx*100}%"></div></div><span data-l="Total">${r.p.clicks}</span><span data-l="Período">${r.v}</span><span data-l="WhatsApp">${r.w}</span><span data-l="Direct">${r.d}</span><span data-l="Sacola">${r.c}</span><button class="ghost del" data-a="reset" data-id="${r.p.id}">Zerar</button></div>`).join("")||'<p class="mute">Cadastre peças para ver os números.</p>'}
   <p class="mute" style="margin-top:.8rem">“Clique” = alguém abriu a peça no site. Visitas do próprio painel não contam.</p></div>`;
   $("#days").onchange=e=>guard(async()=>{st.days=+e.target.value;await loadStats();render()})}
 
@@ -224,8 +291,8 @@ function vLista(k){const L=list(k),P=k==="p";
   $("#view").innerHTML=`<div class="bar2"><h2>${P?"Peças da coleção":"Fotos do lookbook"} <small>${L.length}</small></h2><button class="pri" data-a="new" data-k="${k}">+ ${P?"Nova peça":"Nova foto"}</button></div>
   <div class="cards">${L.map((x,i)=>`<article class="pc ${x.active?"":"off"}"><img src="${esc(x.image_url)}" alt="" loading="lazy"><div class="in"><b>${esc(P?x.name:x.title)}</b>
   <small>${P?esc(x.category)+" · "+esc(x.price_text||"sem preço"):esc(x.description||"")}</small>${P?`<small>👆 ${x.clicks} cliques</small>`:""}
-  <div class="row"><button class="ghost" data-a="up" data-k="${k}" data-i="${i}" aria-label="Subir">↑</button><button class="ghost" data-a="dn" data-k="${k}" data-i="${i}" aria-label="Descer">↓</button>
-  <button class="ghost" data-a="tg" data-k="${k}" data-id="${x.id}">${x.active?"Ocultar":"Mostrar"}</button><button class="ghost" data-a="edit" data-k="${k}" data-id="${x.id}">Editar</button>
+  <div class="row"><span class="mv"><button class="ghost" data-a="up" data-k="${k}" data-i="${i}" aria-label="Subir">↑</button><button class="ghost" data-a="dn" data-k="${k}" data-i="${i}" aria-label="Descer">↓</button></span>
+  <button class="ghost" data-a="tg" data-k="${k}" data-id="${x.id}">${x.active?"Ocultar":"Mostrar"}</button><button class="ghost main" data-a="edit" data-k="${k}" data-id="${x.id}">Editar</button>
   <button class="ghost del" data-a="rm" data-k="${k}" data-id="${x.id}">Excluir</button></div></div></article>`).join("")||'<p class="mute">Nada cadastrado ainda.</p>'}</div>`}
 
 const SET=[
