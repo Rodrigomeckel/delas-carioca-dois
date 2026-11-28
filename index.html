@@ -122,6 +122,8 @@ header.solid .bar{background:rgba(22,36,26,.88)}
 .cta{padding:5rem 0}
 .cta .box{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;padding:3rem clamp(1.6rem,5vw,4rem);border-radius:36px;background:var(--gold);color:var(--forest)}
 .cta h2{font-size:clamp(1.9rem,4vw,3rem);max-width:16ch}
+.cta-actions{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}.cta-actions .btn{justify-content:center}
+.cta-whatsapp{background:transparent;color:var(--forest);border:1px solid rgba(22,36,26,.35)}.cta-whatsapp:hover{background:rgba(255,255,255,.25)}
 
 footer{background:var(--forest);color:rgba(246,241,230,.75);padding:4rem 0 2rem;font-size:.88rem}
 .fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2.5rem}
@@ -271,7 +273,7 @@ body.lock{overflow:hidden}
   .cta{padding:3rem 0 3.4rem}
   .cta .box{flex-direction:column;align-items:stretch;text-align:center;gap:1.6rem;padding:2.2rem 1.4rem;border-radius:28px}
   .cta h2{font-size:clamp(1.7rem,7.4vw,2.2rem);max-width:none}
-  .cta .btn{justify-content:center;width:100%;min-height:52px}
+  .cta .btn{justify-content:center;width:100%;min-height:52px}.cta-actions{width:100%;display:flex;flex-direction:column;gap:.7rem}.cta-actions .btn{width:100%}
 
   /* Rodapé */
   footer{padding:3rem 0 calc(6rem + env(safe-area-inset-bottom,0px))}
@@ -318,6 +320,67 @@ body.lock{overflow:hidden}
   .dlg::before{display:none}
   .dlg .pic{height:auto;min-height:0}
   .dlg .tx{padding:1.2rem 1.4rem;overflow-y:auto}
+}
+
+/* ===== DELAS CARIOCA — CAMADA PREMIUM ===== */
+:root{--glow:rgba(217,184,120,.28);--glass:rgba(246,241,230,.72)}
+body{background-image:radial-gradient(circle at 15% 20%,rgba(217,184,120,.07),transparent 30%),radial-gradient(circle at 85% 70%,rgba(53,67,45,.06),transparent 32%)}
+.bar{box-shadow:0 12px 40px rgba(0,0,0,.12)}
+.bar nav a{position:relative}.bar nav a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:center;transition:transform .3s}.bar nav a:hover::after,.bar nav a.active::after{transform:scaleX(1)}
+.hero img{will-change:transform}.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(15,42,20,.12),transparent 45%,rgba(15,42,20,.18))}
+.hero .go{z-index:2;box-shadow:0 12px 34px rgba(0,0,0,.18)}
+.card{transition:transform .35s ease}.card:hover{transform:translateY(-5px)}.card .ph{box-shadow:0 12px 35px rgba(28,36,26,.08)}
+.card .meta h3{transition:color .25s}.card:hover .meta h3{color:var(--olive)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}
+.search-overlay{position:fixed;inset:0;z-index:120;background:rgba(22,36,26,.45);backdrop-filter:blur(12px);display:grid;place-items:start center;padding:7rem 1rem 2rem;opacity:0;visibility:hidden;transition:.3s}.search-overlay.open{opacity:1;visibility:visible}.search-box{width:min(760px,100%);background:var(--ivory);border-radius:28px;padding:1.2rem;box-shadow:0 35px 100px rgba(0,0,0,.3)}.search-row{display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:18px}.search-row input{width:100%;border:0;outline:0;background:transparent;font:inherit;font-size:1rem;color:var(--ink)}.search-results{display:grid;gap:.4rem;margin-top:.8rem;max-height:55vh;overflow:auto}.search-result{display:flex;align-items:center;gap:.8rem;padding:.65rem;border-radius:16px;cursor:pointer}.search-result:hover{background:var(--sand)}.search-result img{width:48px;height:60px;object-fit:cover;border-radius:12px}.search-result small{display:block;color:var(--moss)}
+.search-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.search-btn:hover{background:rgba(255,255,255,.12)}
+.cart-btn{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.cart-btn:hover{background:rgba(255,255,255,.12)}.cart-count{position:absolute;top:2px;right:1px;min-width:16px;height:16px;border-radius:9px;background:var(--gold);color:var(--forest);font-size:.62rem;display:grid;place-items:center;padding:0 4px}
+.cart-drawer{position:fixed;inset:0;z-index:110;background:rgba(22,36,26,.3);visibility:hidden;opacity:0;transition:.3s}.cart-drawer.open{visibility:visible;opacity:1}.cart-panel{position:absolute;right:0;top:0;height:100%;width:min(430px,92vw);background:var(--ivory);padding:1.5rem;box-shadow:-20px 0 70px rgba(0,0,0,.25);transform:translateX(100%);transition:.4s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}.cart-drawer.open .cart-panel{transform:none}.cart-head{display:flex;justify-content:space-between;align-items:center}.cart-items{flex:1;overflow:auto;margin:1rem 0}.cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:.7rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line)}.cart-item img{width:64px;height:78px;object-fit:cover;border-radius:14px}.cart-item small{color:var(--moss)}.cart-item button{font-size:.75rem;color:var(--moss)}.cart-footer{border-top:1px solid var(--line);padding-top:1rem}.cart-total{display:flex;justify-content:space-between;font-weight:600;margin-bottom:1rem}.cart-add{margin-top:.8rem;width:100%;justify-content:center}.cart-direct{background:transparent;color:var(--olive);border:1px solid var(--olive)}.cart-direct:hover{background:var(--sand)}.cart-empty{text-align:center;color:var(--moss);padding:3rem 1rem}
+.back-top{position:fixed;right:18px;bottom:92px;z-index:55;width:46px;height:46px;border-radius:50%;background:var(--forest);color:var(--gold);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,visibility .3s,transform .3s;box-shadow:0 12px 30px rgba(0,0,0,.18)}.back-top.on{opacity:1;visibility:visible;transform:none}.back-top:hover{transform:translateY(-3px)}
+.toast{box-shadow:0 14px 35px rgba(0,0,0,.2)}
+@media(max-width:760px){.search-btn{width:44px;height:44px}.cart-btn{width:44px;height:44px}.back-top{bottom:88px;right:14px}.search-overlay{padding-top:5.5rem}.search-box{border-radius:24px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+</style>
+
+<style>
+/* ===== CORREÇÕES FINAIS — MENU + MODAL RESPONSIVO ===== */
+@media (min-width:761px){
+  .modal{overflow-y:auto;align-items:flex-start;padding:4.8rem 1.2rem 2rem}
+  .dlg{max-height:none;overflow:hidden}
+  .dlg .tx{overflow:visible}
+}
+
+@media (max-width:760px){
+  /* Cabeçalho: evita que Direct/ícones esmaguem o botão do menu */
+  .bar{min-width:0}
+  .bar .right{margin-left:auto;flex-shrink:0;gap:.25rem}
+  .bar .right .btn{display:none!important}
+  .fav.menu{display:grid!important;position:relative;z-index:5;width:46px;height:46px;flex:0 0 46px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08)}
+  .mnav{z-index:120;width:min(360px,calc(100vw - 1.2rem));max-height:calc(100dvh - 90px);overflow-y:auto}
+  .mnav a{display:block}
+  .mnav a:last-child{border-top:1px solid rgba(255,255,255,.1);margin-top:.35rem;padding-top:1.15rem}
+
+  /* Modal: a folha inteira pode rolar, sem cortar os botões */
+  .modal{overflow-y:auto;-webkit-overflow-scrolling:touch;align-items:flex-start;padding:4.8rem .6rem 1rem}
+  .dlg{width:100%;max-height:none;height:auto;overflow:visible;border-radius:26px;transform:translateY(18px)}
+  .modal.open .dlg{transform:none}
+  .dlg .pic{height:auto;aspect-ratio:3/4;min-height:0;background:#e8dfcc}
+  .dlg .pic img{position:relative;width:100%;height:auto;min-height:0;max-height:none;object-fit:contain;object-position:center top;background:#e8dfcc}
+  .dlg .tx{overflow:visible;padding:1.25rem 1.2rem calc(1.8rem + env(safe-area-inset-bottom,0px))}
+  .dlg .buy{margin-top:1rem}
+  .dlg .msg{margin-top:1rem}
+  body.lock{overflow:hidden}
+}
+
+@media (max-width:420px){
+  .bar{padding-left:.8rem}
+  .logo b{font-size:1.42rem}
+  .logo .palm{width:22px;height:27px}
+  .search-btn,.cart-btn,.fav{width:40px!important;height:40px!important}
+  .fav.menu{width:44px!important;height:44px!important;flex-basis:44px!important}
+  .dlg .pic{aspect-ratio:2.7/4}
+  .dlg h3{font-size:1.65rem}
 }
 </style>
 </head>
@@ -366,7 +429,7 @@ body.lock{overflow:hidden}
     </div>
     <div class="grid" id="grid">
       <div class="card" data-id="p0" data-cat="Professor" data-price="para isto não tem preço" data-color="Verde-oliva" data-sizes="P,M,G" data-desc="Existem certas coisas que o dinheiro não compra. Para todas as outras existe Marcial Daltro. professor" role="button" tabindex="0">
-        <div class="ph"><span class="new">Novidade</span><img src="images/professor.jpg" alt="Professor sorrindo diante de um quadro branco" loading="lazy"><button class="heart" data-f="p0" aria-label="Favoritar"><svg class="ico"><use href="#heart"/></svg></button></div>
+        <div class="ph"><span class="new">Professor</span><img src="images/professor.jpg" alt="Professor sorrindo diante de um quadro branco" loading="lazy"><button class="heart" data-f="p0" aria-label="Favoritar"><svg class="ico"><use href="#heart"/></svg></button></div>
         <div class="meta"><h3>O MELHOR PROFESSOR DO MUNDO</h3><span class="pr"></span></div>
         <div class="sub"><span>Professor · P / M / G</span><u>Ver peça</u></div>
       </div>
@@ -404,7 +467,10 @@ body.lock{overflow:hidden}
 
   <section class="cta" id="contato"><div class="wrap"><div class="box">
     <h2>Seu próximo look começa com uma conversa.</h2>
-    <a class="btn dark" id="igCta" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#insta"/></svg>Fale com a gente</a>
+    <div class="cta-actions">
+      <a class="btn dark" id="igCta" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#insta"/></svg>Fale com a gente</a>
+      <a class="btn cta-whatsapp" id="waCta" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Fale com a gente</a>
+    </div>
   </div></div></section>
 </main>
 
@@ -438,6 +504,26 @@ body.lock{overflow:hidden}
 <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a>
 <div class="toast" id="toast" role="status"></div>
 
+
+<!-- UI adicional gerada pela camada premium -->
+<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Pesquisar produtos">
+    <div class="search-row"><svg class="ico"><use href="#spark"/></svg><input id="searchInput" type="search" placeholder="Buscar uma peça..." autocomplete="off"><button id="searchClose" class="fav" aria-label="Fechar pesquisa"><svg class="ico"><use href="#x"/></svg></button></div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+<div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+  <aside class="cart-panel" role="dialog" aria-modal="true" aria-label="Sua sacola">
+    <div class="cart-head"><div><span class="tag">Delas Carioca</span><h2>Sua sacola</h2></div><button class="x" id="cartClose" aria-label="Fechar sacola"><svg class="ico"><use href="#x"/></svg></button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+      <a class="btn dark cart-add" id="cartWhats" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar pelo WhatsApp</a>
+      <a class="btn cart-add cart-direct" id="cartDirect" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#insta"/></svg>Consultar pelo Direct</a>
+    </div>
+  </aside>
+</div>
+<button class="back-top" id="backTop" aria-label="Voltar ao topo"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
 <script>
 const IG = "use_delascarioca"; // Instagram da loja (sem @)
 const WA = "552199999-9999"; // WhatsApp com DDI+DDD, só números
@@ -449,6 +535,8 @@ const $=s=>document.querySelector(s), ic=n=>`<svg class="ico"><use href="#${n}"/
 const ig=`https://ig.me/m/${IG}`;
 $("#waBtn").href=`https://wa.me/${WA}?text=${encodeURIComponent("Olá! Vim pelo site da Delas Carioca e gostaria de mais informações.")}`;
 ["#igTop","#igCta","#igFoot"].forEach(s=>$(s).href=ig);
+$("#waCta").href=`https://wa.me/${WA}?text=${encodeURIComponent("Olá! Vim pelo site da Delas Carioca e gostaria de mais informações.")}`;
+$("#cartDirect").href=ig;
 let fav=[];try{fav=JSON.parse(localStorage.getItem("dc-fav")||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem("dc-fav",JSON.stringify(fav))}catch(e){}};
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3000)}
@@ -537,6 +625,77 @@ $("#favBtn").addEventListener("click",()=>menu(false));
     else if(dy>90&&Math.abs(dy)>Math.abs(dx)*1.4)close()},{passive:true})})();
 
 addEventListener("scroll",()=>$("#hd").classList.toggle("solid",scrollY>40),{passive:true});
+
+/* ===== CAMADA PREMIUM: busca, sacola, reveal, parallax e navegação ativa ===== */
+const STORE={name:"Delas Carioca",instagram:IG,whatsapp:WA};
+const money=v=>{const n=Number(String(v).replace(/[^0-9,.-]/g,'').replace('.','').replace(',','.'));return Number.isFinite(n)?n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):v};
+
+/* Reveal on scroll */
+document.querySelectorAll('.values,.sec,.ess,.cta,footer').forEach(el=>el.classList.add('reveal'));
+const revealObs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+/* Active navigation */
+const navLinks=[...document.querySelectorAll('#hd .bar nav a')];
+const sections=['colecao','lookbook','essencia','contato'].map(id=>document.getElementById(id)).filter(Boolean);
+const sectionObs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px',threshold:0});
+sections.forEach(s=>sectionObs.observe(s));
+
+/* Hero parallax leve */
+const heroImg=document.querySelector('.hero img');
+addEventListener('scroll',()=>{if(heroImg && !matchMedia('(prefers-reduced-motion: reduce)').matches && innerWidth>760){heroImg.style.transform=`translateY(${Math.min(scrollY*.035,18)}px) scale(1.01)`}}, {passive:true});
+
+/* Busca */
+const searchOverlay=document.getElementById('searchOverlay');
+const searchInput=document.getElementById('searchInput');
+const searchResults=document.getElementById('searchResults');
+function openSearch(){searchOverlay.classList.add('open');searchOverlay.setAttribute('aria-hidden','false');setTimeout(()=>searchInput.focus(),50);renderSearch('')}
+function closeSearch(){searchOverlay.classList.remove('open');searchOverlay.setAttribute('aria-hidden','true')}
+function renderSearch(q){const term=q.trim().toLowerCase();const list=P.filter(p=>!term||[p.n,p.cat,p.c,p.d].join(' ').toLowerCase().includes(term));searchResults.innerHTML=list.length?list.map(p=>`<button class="search-result" data-search-id="${p.id}"><img src="${p.img}" alt=""><span><strong>${p.n}</strong><small>${p.cat} · ${p.pr}</small></span></button>`).join(''):`<div class="cart-empty">Não encontramos nenhuma peça para essa busca.</div>`}
+searchInput.addEventListener('input',e=>renderSearch(e.target.value));
+searchResults.addEventListener('click',e=>{const b=e.target.closest('[data-search-id]');if(!b)return;const i=P.findIndex(p=>p.id===b.dataset.searchId);closeSearch();open('p',i)});
+document.getElementById('searchClose').onclick=closeSearch;searchOverlay.addEventListener('click',e=>{if(e.target===searchOverlay)closeSearch()});
+
+/* Ícones adicionais no header */
+const right=document.querySelector('#hd .right');
+const searchBtn=document.createElement('button');searchBtn.className='search-btn';searchBtn.setAttribute('aria-label','Pesquisar');searchBtn.innerHTML=ic('spark');right.insertBefore(searchBtn,right.firstChild);searchBtn.onclick=openSearch;
+const cartBtn=document.createElement('button');cartBtn.className='cart-btn';cartBtn.setAttribute('aria-label','Abrir sacola');cartBtn.innerHTML=ic('leaf')+'<span class="cart-count" id="cartCount">0</span>';right.insertBefore(cartBtn,right.firstChild);
+
+/* Sacola persistente */
+let cart=[];try{cart=JSON.parse(localStorage.getItem('dc-cart')||'[]')}catch(e){}
+const saveCart=()=>{try{localStorage.setItem('dc-cart',JSON.stringify(cart))}catch(e){}};
+function cartCount(){return cart.reduce((a,x)=>a+x.qty,0)}
+function addCart(p,size){const key=p.id+'|'+(size||'');const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,id:p.id,name:p.n,price:p.pr,img:p.img,size:size||'',qty:1});saveCart();renderCart();toast('Peça adicionada à sacola.');}
+function renderCart(){document.getElementById('cartCount').textContent=cartCount();const box=document.getElementById('cartItems');if(!cart.length){box.innerHTML='<div class="cart-empty">Sua sacola está vazia.<br>Escolha uma peça para começar.</div>';document.getElementById('cartTotal').textContent='R$ 0,00';document.getElementById('cartWhats').href='#';document.getElementById('cartDirect').href=ig;return}box.innerHTML=cart.map((x,i)=>`<div class="cart-item"><img src="${x.img}" alt=""><div><strong>${x.name}</strong><small>${x.size?'Tamanho '+x.size+' · ':''}${x.price}</small><div><button data-remove="${i}">Remover</button></div></div><strong>${x.qty}x</strong></div>`).join('');const total=cart.reduce((a,x)=>a+(Number(String(x.price).replace(/[^0-9,]/g,'').replace(',','.'))||0)*x.qty,0);document.getElementById('cartTotal').textContent=total?money(total):'Consultar';const msg='Olá! Vim pelo site da Delas Carioca e gostaria de consultar estes itens:\n'+cart.map(x=>`- ${x.name}${x.size?' — tamanho '+x.size:''} (${x.qty}x)`).join('\n');document.getElementById('cartWhats').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`}
+function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartDrawer').setAttribute('aria-hidden','false');renderCart()}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartDrawer').setAttribute('aria-hidden','true')}
+cartBtn.onclick=openCart;document.getElementById('cartClose').onclick=closeCart;document.getElementById('cartDrawer').addEventListener('click',e=>{if(e.target.id==='cartDrawer')closeCart()});document.getElementById('cartItems').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){cart.splice(+b.dataset.remove,1);saveCart();renderCart()}});
+
+/* Botão adicionar à sacola no modal */
+const buyBtn=document.createElement('button');buyBtn.className='btn ghost buy';buyBtn.id='mCart';buyBtn.textContent='Adicionar à sacola';document.getElementById('mW').after(buyBtn);
+buyBtn.onclick=()=>{const d=info(cur.t,cur.i);if(cur.t!=='p'){toast('Escolha uma peça da coleção para adicionar à sacola.');return}if(d.s&&!sz){toast('Escolha um tamanho para continuar.');return}addCart(P[cur.i],sz)};
+
+/* Back to top */
+const backTop=document.getElementById('backTop');
+addEventListener('scroll',()=>backTop.classList.toggle('on',scrollY>600),{passive:true});
+backTop.onclick=()=>{
+  const start=window.scrollY||document.documentElement.scrollTop;
+  if(start<=0)return;
+  const duration=Math.min(1100,Math.max(500,start*0.7));
+  const startTime=performance.now();
+  const ease=t=>1-Math.pow(1-t,4);
+  function animateTop(now){
+    const progress=Math.min(1,(now-startTime)/duration);
+    window.scrollTo(0,start*(1-ease(progress)));
+    if(progress<1)requestAnimationFrame(animateTop);
+  }
+  requestAnimationFrame(animateTop);
+};
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();closeCart()}});
+renderCart();
+
+
 paint();
 </script>
 </body>
