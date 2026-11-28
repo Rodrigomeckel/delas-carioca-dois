@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel | Delas Carioca</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#16241a;--olive:#35432d;--moss:#6b7a5a;--ivory:#f6f1e6;--sand:#e8dfcc;--gold:#d9b878;--ink:#1c241a;--line:rgba(28,36,26,.14);--red:#a33b2e;--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--ivory);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.01em}
+.mute{color:var(--moss);font-size:.9rem}
+.pri,.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.65rem 1.2rem;border-radius:99px;font-weight:600;font-size:.85rem;background:var(--olive);color:var(--ivory);cursor:pointer;transition:background .2s}
+.pri:hover,.btn:hover{background:var(--forest)}
+.btn{background:transparent;color:var(--olive);border:1px solid var(--olive)}.btn:hover{background:var(--sand)}
+.ghost{padding:.45rem .85rem;border:1px solid var(--line);border-radius:99px;font-size:.78rem;background:#fff}.ghost:hover{border-color:var(--olive)}
+.ghost.del{color:var(--red)}.ghost.del:hover{border-color:var(--red)}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:1.2rem;background:var(--forest)}
+.lbox{width:min(400px,100%);background:var(--ivory);border-radius:28px;padding:2.2rem 1.8rem}
+.lbox h1{font-size:2rem;margin-bottom:.2rem}.lbox p{margin-bottom:1.4rem}
+.lbox .pri{width:100%;margin-top:.6rem;padding:.85rem}
+/* app */
+header{background:var(--forest);color:var(--ivory);padding:.8rem 1.2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header .lg{font-family:var(--serif);font-size:1.5rem;font-weight:300}header .lg small{font-family:var(--sans);font-size:.6rem;letter-spacing:.35em;color:var(--gold);margin-left:.4rem}
+#tabs{display:flex;gap:.3rem;flex:1;overflow-x:auto}
+#tabs button{padding:.5rem 1rem;border-radius:99px;font-size:.85rem;color:rgba(246,241,230,.75);white-space:nowrap}
+#tabs button.on{background:var(--gold);color:var(--forest);font-weight:600}
+header a,header .out{font-size:.8rem;color:var(--ivory);opacity:.8;padding:.4rem .7rem;border:1px solid rgba(255,255,255,.25);border-radius:99px}
+main{width:min(1100px,100% - 2rem);margin:1.6rem auto 4rem}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.bar2 h2{font-size:1.9rem}.bar2 small{font-family:var(--sans);font-size:.9rem;color:var(--moss)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1.4rem}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1rem 1.2rem}
+.kpi b{display:block;font-family:var(--serif);font-size:2rem;font-weight:300}.kpi span{font-size:.78rem;color:var(--moss)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.2rem;margin-bottom:1.4rem;overflow-x:auto}
+.panel h3{font-size:1.3rem;margin-bottom:.9rem}
+.chart{display:flex;align-items:flex-end;gap:3px;height:120px}
+.chart i{flex:1;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.chart i:hover{background:var(--olive)}
+.chart i:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--forest);color:var(--ivory);font-size:.7rem;padding:.2rem .5rem;border-radius:8px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:560px}
+th{text-align:left;font-size:.72rem;color:var(--moss);font-weight:600;padding:.4rem .5rem}
+td{padding:.55rem .5rem;border-top:1px solid var(--line)}
+td .bb{height:6px;border-radius:9px;background:var(--gold);margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.pc{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.pc.off{opacity:.55}
+.pc>img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--sand)}
+.pc .in{padding:.9rem;display:grid;gap:.25rem}.pc small{color:var(--moss)}
+.pc .row{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem}
+.set fieldset{border:0;margin-bottom:1.4rem}.set legend{font-family:var(--serif);font-size:1.3rem;margin-bottom:.7rem}
+/* formulários */
+.fld{display:grid;gap:.3rem;margin-bottom:.9rem}
+.fld>label{font-size:.78rem;font-weight:600;color:var(--olive)}
+input[type=text],input[type=email],input[type=password],textarea,select{width:100%;padding:.7rem .9rem;border:1px solid var(--line);border-radius:14px;background:#fff;outline:0}
+input:focus,textarea:focus,select:focus{border-color:var(--olive)}
+textarea{resize:vertical}
+.chk{display:flex;gap:.5rem;align-items:center;margin:.4rem 0 1rem;font-size:.9rem}
+.imgf{display:grid;grid-template-columns:90px 1fr;gap:.8rem;align-items:start}
+.imgf .pv{width:90px;height:120px;object-fit:cover;border-radius:14px;background:var(--sand)}
+.imgf .btn{margin-top:.5rem;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(22,36,26,.55);display:grid;place-items:center;padding:1rem;overflow-y:auto}
+.dlg{width:min(560px,100%);max-height:94vh;overflow-y:auto;background:var(--ivory);border-radius:26px;padding:1.6rem}
+.dlg h3{font-size:1.7rem;margin-bottom:1rem}
+.act{display:flex;gap:.6rem;justify-content:flex-end;margin-top:.6rem}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--forest);color:var(--ivory);padding:.8rem 1.3rem;border-radius:99px;font-size:.85rem;z-index:99;max-width:92%}
+.toast.err{background:var(--red)}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form class="lbox" id="lf">
+    <h1>delas <small style="font-family:var(--sans);font-size:.6rem;letter-spacing:.35em;color:var(--moss)">CARIOCA</small></h1>
+    <p class="mute">Painel administrativo. Entre com seu usuário e senha.</p>
+    <div class="fld"><label for="em">Usuário</label><input id="em" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+    <div class="fld"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <button class="pri" type="submit">Entrar</button>
+    <p id="lerr" class="mute" style="color:var(--red);margin:.8rem 0 0"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <span class="lg">delas<small>PAINEL</small></span>
+    <nav id="tabs"><button data-t="resumo">Resumo</button><button data-t="pecas">Peças</button><button data-t="lookbook">Lookbook</button><button data-t="textos">Textos do site</button></nav>
+    <a href="index.html" target="_blank" rel="noopener">Ver site ↗</a>
+    <button class="out" id="out">Sair</button>
+  </header>
+  <main id="view"></main>
+</div>
+
+<div class="modal" id="md" hidden>
+  <div class="dlg"><h3 id="mt"></h3><div id="mb"></div>
+    <div class="act"><button class="btn" id="mc">Cancelar</button><button class="pri" id="ms">Salvar</button></div></div>
+</div>
+<datalist id="cats"></datalist>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SB_URL="https://fxywkvzirftvhqurwvqk.supabase.co",
+      SB_KEY="sb_publishable_ZGEMVLneeH6trd7pK4eMWg_eRoOQl-H",BUCKET="delas-imagens";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={products:[],gallery:[],settings:{},stats:[],tab:"resumo",days:30};
+const T={p:"products",g:"gallery"},list=k=>k==="p"?st.products:st.gallery;
+const chk=({error})=>{if(error)throw error};
+
+function toast(m,err){const t=$("#toast");t.textContent=m;t.className="toast"+(err?" err":"");t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3500)}
+async function guard(fn){try{await fn()}catch(e){console.error(e);toast(e.message||"Erro inesperado.",true)}}
+
+/* ---------- Login ---------- */
+$("#lf").onsubmit=e=>{e.preventDefault();$("#lerr").textContent="";
+  guard(async()=>{const u=$("#em").value.trim().toLowerCase(),email=u.includes("@")?u:u+"@painel.delascarioca.app";
+    const{error}=await sb.auth.signInWithPassword({email,password:$("#pw").value});
+    if(error)throw new Error("Usuário ou senha incorretos.");await enter()}).catch(()=>{})};
+async function enter(){
+  const{data,error}=await sb.rpc("is_admin");
+  if(error){$("#lerr").textContent="Banco não configurado: rode o arquivo supabase-setup.sql. ("+error.message+")";throw error}
+  if(!data){await sb.auth.signOut();$("#lerr").textContent="Este usuário não tem permissão de administrador.";throw new Error("Sem permissão.")}
+  $("#login").hidden=true;$("#app").hidden=false;await loadAll();render()}
+$("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+
+/* ---------- Dados ---------- */
+async function loadAll(){
+  const[p,g,s]=await Promise.all([
+    sb.from("products").select("*").order("sort_order").order("created_at"),
+    sb.from("gallery").select("*").order("sort_order").order("created_at"),
+    sb.from("site_settings").select("key,value")]);
+  [p,g,s].forEach(chk);
+  st.products=p.data;st.gallery=g.data;st.settings=Object.fromEntries(s.data.map(r=>[r.key,r.value]));
+  await loadStats()}
+async function loadStats(){const{data,error}=await sb.rpc("admin_stats",{p_days:st.days});if(error)throw error;st.stats=data||[]}
+async function reload(){await loadAll();render()}
+
+/* ---------- Campos de formulário ---------- */
+function fh(f,v){const id="f_"+f.k,val=Array.isArray(v)?v.join(", "):(v??""),L=`<label for="${id}">${f.l}</label>`;
+  if(f.t==="image")return`<div class="fld">${L}<div class="imgf"><img class="pv" src="${esc(val)}" alt="" onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'"><div><input type="text" id="${id}" data-k="${f.k}" value="${esc(val)}" placeholder="Cole um link ou envie uma foto"><label class="btn">Enviar foto do aparelho<input class="up" data-folder="${f.folder||"geral"}" type="file" accept="image/*" hidden></label></div></div></div>`;
+  if(f.t==="area")return`<div class="fld">${L}<textarea id="${id}" data-k="${f.k}" rows="${f.rows||4}">${esc(val)}</textarea></div>`;
+  if(f.t==="check")return`<label class="chk"><input type="checkbox" data-k="${f.k}" ${v?"checked":""}> ${f.l}</label>`;
+  if(f.t==="sel")return`<div class="fld">${L}<select id="${id}" data-k="${f.k}">${f.o.map(([a,b])=>`<option value="${a}" ${a===val?"selected":""}>${b}</option>`).join("")}</select></div>`;
+  return`<div class="fld">${L}<input type="text" id="${id}" data-k="${f.k}" value="${esc(val)}" ${f.list?`list="${f.list}"`:""}></div>`}
+const fields=(fs,vals)=>fs.map(f=>fh(f,vals[f.k])).join("");
+function readF(root,fs){const o={};fs.forEach(f=>{const el=$(`[data-k="${f.k}"]`,root);
+  let v=f.t==="check"?el.checked:el.value.trim();
+  if(f.k==="sizes"){v=v.split(",").map(x=>x.trim()).filter(Boolean);if(!v.length)v=["Único"]}
+  if(f.req&&!v)throw new Error(`Preencha: ${f.l}`);o[f.k]=v});return o}
+
+/* Upload com redução da foto (máx. 1600px) */
+async function shrink(file){const bmp=await createImageBitmap(file),r=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas");c.width=Math.round(bmp.width*r);c.height=Math.round(bmp.height*r);
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("Não foi possível ler a imagem.")),"image/jpeg",.86))}
+async function upload(file,folder){const blob=await shrink(file),name=`${folder}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.jpg`;
+  const{error}=await sb.storage.from(BUCKET).upload(name,blob,{contentType:"image/jpeg",cacheControl:"31536000"});
+  if(error)throw error;return sb.storage.from(BUCKET).getPublicUrl(name).data.publicUrl}
+document.addEventListener("change",e=>{const i=e.target;if(!i.matches("input.up")||!i.files[0])return;
+  const box=i.closest(".imgf");toast("Enviando foto…");
+  guard(async()=>{const url=await upload(i.files[0],i.dataset.folder);$("input[data-k]",box).value=url;$(".pv",box).src=url;toast("Foto enviada. Clique em Salvar.")});i.value=""});
+document.addEventListener("input",e=>{if(e.target.matches(".imgf input[type=text]"))$(".pv",e.target.closest(".imgf")).src=e.target.value});
+
+/* ---------- Modal ---------- */
+function openForm(title,fs,vals,save){
+  $("#mt").textContent=title;$("#mb").innerHTML=fields(fs,vals);
+  $("#cats").innerHTML=[...new Set(st.products.map(p=>p.category))].map(c=>`<option value="${esc(c)}">`).join("");
+  $("#md").hidden=false;
+  $("#ms").onclick=()=>guard(async()=>{const v=readF($("#mb"),fs);await save(v);$("#md").hidden=true;toast("Salvo!");await reload()})}
+$("#mc").onclick=()=>$("#md").hidden=true;
+$("#md").onclick=e=>{if(e.target.id==="md")$("#md").hidden=true};
+
+const FIELDS={
+  p:[{k:"image_url",t:"image",l:"Foto da peça",folder:"pecas"},{k:"name",l:"Nome da peça",req:1},{k:"category",l:"Categoria (cria o filtro no site)",req:1,list:"cats"},
+     {k:"price_text",l:"Preço (ex.: R$ 150,00)"},{k:"color",l:"Cor"},{k:"sizes",l:"Tamanhos (separe por vírgula)"},{k:"badge",l:"Etiqueta na foto (ex.: Novidade)"},
+     {k:"description",t:"area",l:"Texto da postagem"},{k:"image_alt",l:"Descrição da foto (acessibilidade)"},{k:"active",t:"check",l:"Visível no site"}],
+  g:[{k:"image_url",t:"image",l:"Foto",folder:"lookbook"},{k:"title",l:"Título",req:1},{k:"description",t:"area",l:"Texto",rows:3},
+     {k:"layout",t:"sel",l:"Tamanho no mosaico",o:[["","Normal"],["a","Alta (ocupa 2 linhas)"],["b","Larga (ocupa 2 colunas)"]]},{k:"active",t:"check",l:"Visível no site"}]};
+
+/* ---------- Ações (peças e lookbook) ---------- */
+const acts={
+  new:({k})=>openForm(k==="p"?"Nova peça":"Nova foto do lookbook",FIELDS[k],{active:true,sizes:["P","M","G"]},async v=>{
+    v.sort_order=Math.max(-1,...list(k).map(x=>x.sort_order))+1;chk(await sb.from(T[k]).insert(v))}),
+  edit:({k,id})=>{const it=list(k).find(x=>x.id===id);
+    openForm("Editar",FIELDS[k],it,async v=>chk(await sb.from(T[k]).update(v).eq("id",id)))},
+  tg:async({k,id})=>{const it=list(k).find(x=>x.id===id);chk(await sb.from(T[k]).update({active:!it.active}).eq("id",id));await reload()},
+  rm:async({k,id})=>{if(!confirm("Excluir definitivamente? Isso não pode ser desfeito."))return;chk(await sb.from(T[k]).delete().eq("id",id));toast("Excluído.");await reload()},
+  up:({k,i})=>move(k,i,-1),dn:({k,i})=>move(k,i,1),
+  reset:async({id})=>{if(!confirm("Zerar os cliques desta peça?"))return;chk(await sb.from("click_events").delete().eq("product_id",id));chk(await sb.from("products").update({clicks:0}).eq("id",id));toast("Cliques zerados.");await reload()},
+  saveset:async()=>{const fs=SET.flatMap(g=>g[1]),v=readF($("#view"),fs);
+    chk(await sb.from("site_settings").upsert(fs.map(f=>({key:f.k,value:v[f.k]})),{onConflict:"key"}));toast("Textos salvos! O site já está atualizado.");await reload()}};
+async function move(k,i,d){const a=[...list(k)],j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];
+  await Promise.all(a.map((x,n)=>x.sort_order===n?0:sb.from(T[k]).update({sort_order:n}).eq("id",x.id).then(chk)));await reload()}
+$("#view").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const{a,k,id,i}=b.dataset;guard(()=>acts[a]({k,id,i:+i}))};
+
+/* ---------- Telas ---------- */
+const V={resumo:vResumo,pecas:()=>vLista("p"),lookbook:()=>vLista("g"),textos:vTextos};
+function render(){$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===st.tab));V[st.tab]()}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){st.tab=b.dataset.t;render()}};
+
+function vResumo(){
+  const S=st.stats,sum=t=>S.filter(r=>r.event_type===t).reduce((a,r)=>a+ +r.n,0);
+  const per=id=>{const r=S.filter(x=>x.product_id===id),c=t=>r.filter(x=>x.event_type===t).reduce((a,x)=>a+ +x.n,0);return{v:c("view"),w:c("whatsapp"),d:c("direct"),c:c("cart")}};
+  const rows=st.products.map(p=>({p,...per(p.id)})).sort((a,b)=>b.v-a.v||b.p.clicks-a.p.clicks),mx=Math.max(1,...rows.map(r=>r.v));
+  const n=Math.min(st.days,30),days=[...Array(n)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(n-1-i));return d.toLocaleDateString("en-CA")});
+  const by=Object.fromEntries(days.map(d=>[d,0]));S.filter(r=>r.event_type==="view").forEach(r=>{if(r.day in by)by[r.day]+= +r.n});
+  const dm=Math.max(1,...Object.values(by)),total=st.products.reduce((a,p)=>a+p.clicks,0);
+  $("#view").innerHTML=`<div class="bar2"><h2>Resumo</h2><select id="days" style="width:auto">${[7,30,90].map(d=>`<option value="${d}" ${d===st.days?"selected":""}>Últimos ${d} dias</option>`).join("")}</select></div>
+  <div class="kpis"><div class="kpi"><b>${total}</b><span>cliques em peças (total)</span></div><div class="kpi"><b>${sum("view")}</b><span>cliques no período</span></div>
+  <div class="kpi"><b>${sum("whatsapp")}</b><span>foram para o WhatsApp</span></div><div class="kpi"><b>${sum("direct")}</b><span>foram para o Direct</span></div><div class="kpi"><b>${sum("cart")}</b><span>adicionadas à sacola</span></div></div>
+  <div class="panel"><h3>Cliques por dia</h3><div class="chart">${days.map(d=>`<i style="height:${Math.max(2,by[d]/dm*100)}%" data-t="${d.slice(8)}/${d.slice(5,7)}: ${by[d]}"></i>`).join("")}</div></div>
+  <div class="panel"><h3>Cliques por peça</h3><table><tr><th>Peça</th><th>Total</th><th>No período</th><th>WhatsApp</th><th>Direct</th><th>Sacola</th><th></th></tr>
+  ${rows.map(r=>`<tr><td><b>${esc(r.p.name)}</b>${r.p.active?"":' <small class="mute">(oculta)</small>'}<div class="bb" style="width:${r.v/mx*100}%"></div></td><td>${r.p.clicks}</td><td>${r.v}</td><td>${r.w}</td><td>${r.d}</td><td>${r.c}</td><td><button class="ghost del" data-a="reset" data-id="${r.p.id}">Zerar</button></td></tr>`).join("")||'<tr><td colspan="7" class="mute">Cadastre peças para ver os números.</td></tr>'}</table>
+  <p class="mute" style="margin-top:.8rem">“Clique” = alguém abriu a peça no site. Visitas do próprio painel não contam.</p></div>`;
+  $("#days").onchange=e=>guard(async()=>{st.days=+e.target.value;await loadStats();render()})}
+
+function vLista(k){const L=list(k),P=k==="p";
+  $("#view").innerHTML=`<div class="bar2"><h2>${P?"Peças da coleção":"Fotos do lookbook"} <small>${L.length}</small></h2><button class="pri" data-a="new" data-k="${k}">+ ${P?"Nova peça":"Nova foto"}</button></div>
+  <div class="cards">${L.map((x,i)=>`<article class="pc ${x.active?"":"off"}"><img src="${esc(x.image_url)}" alt="" loading="lazy"><div class="in"><b>${esc(P?x.name:x.title)}</b>
+  <small>${P?esc(x.category)+" · "+esc(x.price_text||"sem preço"):esc(x.description||"")}</small>${P?`<small>👆 ${x.clicks} cliques</small>`:""}
+  <div class="row"><button class="ghost" data-a="up" data-k="${k}" data-i="${i}" aria-label="Subir">↑</button><button class="ghost" data-a="dn" data-k="${k}" data-i="${i}" aria-label="Descer">↓</button>
+  <button class="ghost" data-a="tg" data-k="${k}" data-id="${x.id}">${x.active?"Ocultar":"Mostrar"}</button><button class="ghost" data-a="edit" data-k="${k}" data-id="${x.id}">Editar</button>
+  <button class="ghost del" data-a="rm" data-k="${k}" data-id="${x.id}">Excluir</button></div></div></article>`).join("")||'<p class="mute">Nada cadastrado ainda.</p>'}</div>`}
+
+const SET=[
+ ["Contato",[{k:"instagram",l:"Instagram (sem @)"},{k:"whatsapp",l:"WhatsApp com DDI+DDD, só números (ex.: 5521999999999)"}]],
+ ["Topo do site",[{k:"site_title",l:"Título da aba do navegador"},{k:"hero_image",t:"image",l:"Imagem principal",folder:"site"},{k:"hero_alt",l:"Descrição da imagem"},{k:"hero_button",l:"Texto do botão"}]],
+ ["Faixa de valores",[{k:"value_1",l:"Frase 1"},{k:"value_2",l:"Frase 2"},{k:"value_3",l:"Frase 3"}]],
+ ["Coleção",[{k:"collection_title",l:"Título (use *palavra* para destacar)"},{k:"collection_subtitle",l:"Subtítulo"}]],
+ ["Lookbook",[{k:"lookbook_title",l:"Título (use *palavra* para destacar)"},{k:"lookbook_subtitle",l:"Subtítulo"}]],
+ ["Nossa essência",[{k:"essence_tag",l:"Chamada pequena"},{k:"essence_title",l:"Título (use *palavra* para destacar)"},{k:"essence_text",t:"area",l:"Texto"},{k:"essence_quote",l:"Frase em destaque"}]],
+ ["Contato e rodapé",[{k:"cta_title",l:"Título da faixa de contato"},{k:"footer_text",t:"area",l:"Texto do rodapé",rows:3},{k:"footer_tagline",l:"Frase do rodapé"},{k:"copyright",l:"Direitos autorais"},{k:"modal_note",l:"Aviso na janela da peça"}]]];
+function vTextos(){
+  $("#view").innerHTML=`<div class="bar2"><h2>Textos do site</h2><button class="pri" data-a="saveset">Salvar alterações</button></div>
+  <div class="set">${SET.map(([t,fs])=>`<fieldset class="panel"><legend>${t}</legend>${fields(fs,st.settings)}</fieldset>`).join("")}</div>
+  <button class="pri" data-a="saveset">Salvar alterações</button>`}
+
+/* ---------- Início ---------- */
+sb.auth.getSession().then(({data})=>{if(data.session)guard(enter)});
+</script>
+</body>
+</html>

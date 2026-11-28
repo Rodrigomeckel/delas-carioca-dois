@@ -525,14 +525,14 @@ body{background-image:radial-gradient(circle at 15% 20%,rgba(217,184,120,.07),tr
 <button class="back-top" id="backTop" aria-label="Voltar ao topo"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
 <script>
-const IG = "use_delascarioca"; // Instagram da loja (sem @)
-const WA = "552199999-9999"; // WhatsApp com DDI+DDD, só números
+let IG = "use_delascarioca"; // Instagram da loja (sem @)
+let WA = "552199999-9999"; // WhatsApp com DDI+DDD, só números
 /* Os dados abaixo são lidos do HTML (cards e fotos ficam no HTML, com <img src="images/..."> ) */
 const P=[...document.querySelectorAll("#grid .card")].map((el,i)=>{el.dataset.i=i;return{id:el.dataset.id,n:el.querySelector("h3").textContent,pr:el.dataset.price,c:el.dataset.color,s:el.dataset.sizes.split(","),img:el.querySelector(".ph img").getAttribute("src"),cat:el.dataset.cat,d:el.dataset.desc}});
 const G=[...document.querySelectorAll("#mos button")].map(b=>({n:b.dataset.n,d:b.dataset.desc,img:b.querySelector("img").getAttribute("src")}));
 
 const $=s=>document.querySelector(s), ic=n=>`<svg class="ico"><use href="#${n}"/></svg>`;
-const ig=`https://ig.me/m/${IG}`;
+let ig=`https://ig.me/m/${IG}`;
 $("#waBtn").href=`https://wa.me/${WA}?text=${encodeURIComponent("Olá! Vim pelo site da Delas Carioca e gostaria de mais informações.")}`;
 ["#igTop","#igCta","#igFoot"].forEach(s=>$(s).href=ig);
 $("#waCta").href=`https://wa.me/${WA}?text=${encodeURIComponent("Olá! Vim pelo site da Delas Carioca e gostaria de mais informações.")}`;
@@ -572,7 +572,7 @@ function info(t,i){
   if(t==="p"){const p=P[i];return{img:p.img,a:p.n,c:p.cat+" · Delas Carioca",t:p.n,p:p.pr,d:p.d,s:p.s}}
   const g=G[i];return{img:g.img,a:g.n,c:"Inspiração · Delas Carioca",t:g.n,p:"",d:(g.d||"")+" Gostou do estilo? Fale com a gente e encontre peças parecidas.",s:null}}
 function fill(){
-  const d=info(cur.t,cur.i);sz=null;
+  const d=info(cur.t,cur.i);sz=null;if(cur.t==="p")track(P[cur.i].pid,"view");
   $("#mI").src=d.img;$("#mI").alt=d.a;$("#mC").textContent=d.c;$("#mT").textContent=d.t;
   $("#mP").textContent=d.p;$("#mP").style.display=d.p?"block":"none";$("#mD").textContent=d.d;
   $("#mSz").style.display=d.s?"block":"none";
@@ -665,7 +665,7 @@ const cartBtn=document.createElement('button');cartBtn.className='cart-btn';cart
 let cart=[];try{cart=JSON.parse(localStorage.getItem('dc-cart')||'[]')}catch(e){}
 const saveCart=()=>{try{localStorage.setItem('dc-cart',JSON.stringify(cart))}catch(e){}};
 function cartCount(){return cart.reduce((a,x)=>a+x.qty,0)}
-function addCart(p,size){const key=p.id+'|'+(size||'');const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,id:p.id,name:p.n,price:p.pr,img:p.img,size:size||'',qty:1});saveCart();renderCart();toast('Peça adicionada à sacola.');}
+function addCart(p,size){track(p.pid,"cart");const key=p.id+'|'+(size||'');const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,id:p.id,name:p.n,price:p.pr,img:p.img,size:size||'',qty:1});saveCart();renderCart();toast('Peça adicionada à sacola.');}
 function renderCart(){document.getElementById('cartCount').textContent=cartCount();const box=document.getElementById('cartItems');if(!cart.length){box.innerHTML='<div class="cart-empty">Sua sacola está vazia.<br>Escolha uma peça para começar.</div>';document.getElementById('cartTotal').textContent='R$ 0,00';document.getElementById('cartWhats').href='#';document.getElementById('cartDirect').href=ig;return}box.innerHTML=cart.map((x,i)=>`<div class="cart-item"><img src="${x.img}" alt=""><div><strong>${x.name}</strong><small>${x.size?'Tamanho '+x.size+' · ':''}${x.price}</small><div><button data-remove="${i}">Remover</button></div></div><strong>${x.qty}x</strong></div>`).join('');const total=cart.reduce((a,x)=>a+(Number(String(x.price).replace(/[^0-9,]/g,'').replace(',','.'))||0)*x.qty,0);document.getElementById('cartTotal').textContent=total?money(total):'Consultar';const msg='Olá! Vim pelo site da Delas Carioca e gostaria de consultar estes itens:\n'+cart.map(x=>`- ${x.name}${x.size?' — tamanho '+x.size:''} (${x.qty}x)`).join('\n');document.getElementById('cartWhats').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`}
 function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartDrawer').setAttribute('aria-hidden','false');renderCart()}
 function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartDrawer').setAttribute('aria-hidden','true')}
@@ -697,6 +697,62 @@ renderCart();
 
 
 paint();
+
+/* ===== SUPABASE: conteúdo editável pelo painel (paineladministradordelascarioca.html) ===== */
+/* Se o banco estiver fora do ar, o site continua mostrando o conteúdo escrito neste arquivo. */
+const SB_URL="https://fxywkvzirftvhqurwvqk.supabase.co",SB_KEY="sb_publishable_ZGEMVLneeH6trd7pK4eMWg_eRoOQl-H";
+const sbGet=async t=>{const r=await fetch(`${SB_URL}/rest/v1/${t}`,{headers:{apikey:SB_KEY}});if(!r.ok)throw new Error(r.status);return r.json()};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,"<em>$1</em>");
+function track(pid,type){if(!pid)return;try{fetch(`${SB_URL}/rest/v1/rpc/track_click`,{method:"POST",keepalive:true,headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_product:pid,p_type:type})}).catch(()=>{})}catch(e){}}
+function setLinks(){
+  const msg=encodeURIComponent("Olá! Vim pelo site da Delas Carioca e gostaria de mais informações.");
+  $("#waBtn").href=`https://wa.me/${WA}?text=${msg}`;$("#waCta").href=`https://wa.me/${WA}?text=${msg}`;
+  ["#igTop","#igCta","#igFoot","#cartDirect"].forEach(x=>$(x).href=ig);renderCart();
+}
+function applySettings(s){
+  const txt=(sel,k)=>{const v=s[k],el=document.querySelector(sel);if(v&&el)el.textContent=v};
+  const htm=(sel,k)=>{const v=s[k],el=document.querySelector(sel);if(v&&el)el.innerHTML=rich(v)};
+  if(s.site_title)document.title=s.site_title;
+  const hi=document.querySelector(".hero img");if(hi){if(s.hero_image)hi.src=s.hero_image;if(s.hero_alt)hi.alt=s.hero_alt}
+  if(s.hero_button)document.querySelector(".hero .go").innerHTML=esc(s.hero_button)+" "+ic("arrow");
+  document.querySelectorAll(".values span").forEach((el,i)=>{const v=s["value_"+(i+1)];if(v&&el.lastChild)el.lastChild.textContent=v});
+  htm("#colecao .top h2","collection_title");txt("#colecao .top p","collection_subtitle");
+  htm("#lookbook .top h2","lookbook_title");txt("#lookbook .top p","lookbook_subtitle");
+  txt(".ess .tag","essence_tag");htm(".ess h2","essence_title");txt(".ess p:not(.quote)","essence_text");txt(".ess .quote","essence_quote");
+  txt(".cta h2","cta_title");
+  if(s.footer_text)document.querySelector("footer .fg>div:first-child p").innerHTML=esc(s.footer_text).replace(/\n/g,"<br>");
+  txt(".cp span:first-child","copyright");txt(".cp span:last-child","footer_tagline");txt(".dlg .nt","modal_note");
+  if(s.instagram)IG=s.instagram.replace(/^@/,"").trim();
+  if(s.whatsapp)WA=s.whatsapp.replace(/\D/g,"");
+  ig=`https://ig.me/m/${IG}`;setLinks();
+}
+function renderProducts(rows){
+  $("#grid").innerHTML=rows.map((p,i)=>{const sub=[p.color,(p.sizes||[]).join(" / ")].filter(Boolean).join(" · ")||p.category;
+    return `<div class="card" data-id="${esc(p.slug)}" data-i="${i}" role="button" tabindex="0"><div class="ph">${p.badge?`<span class="new">${esc(p.badge)}</span>`:""}<img src="${esc(p.image_url)}" alt="${esc(p.image_alt||p.name)}" loading="lazy"><button class="heart" data-f="${esc(p.slug)}" aria-label="Favoritar"><svg class="ico"><use href="#heart"/></svg></button></div><div class="meta"><h3>${esc(p.name)}</h3><span class="pr">${esc(p.price_text)}</span></div><div class="sub"><span>${esc(sub)}</span><u>Ver peça</u></div></div>`}).join("");
+  P.length=0;rows.forEach(p=>P.push({id:p.slug,pid:p.id,n:p.name,pr:p.price_text||"",c:p.color||"",s:p.sizes&&p.sizes.length?p.sizes:["Único"],img:p.image_url,cat:p.category,d:p.description||""}));
+  cat="Todas";onlyFav=false;
+  $("#chips").innerHTML=["Todas",...new Set(P.map(p=>p.cat))].map(c=>`<button data-c="${esc(c)}" class="${c==="Todas"?"on":""}">${esc(c)}</button>`).join("");
+  paint();
+}
+function renderGallery(rows){
+  $("#mos").innerHTML=rows.map(g=>`<button class="${esc(g.layout||"")}" data-n="${esc(g.title)}" data-desc="${esc(g.description)}" aria-label="Ampliar: ${esc(g.title)}"><img src="${esc(g.image_url)}" alt="${esc(g.title)}" loading="lazy"></button>`).join("");
+  G.length=0;rows.forEach(g=>G.push({n:g.title,d:g.description||"",img:g.image_url}));
+  document.querySelectorAll("#mos button").forEach((b,i)=>b.onclick=()=>open("g",i));
+}
+$("#mB").addEventListener("click",()=>{if(cur.t==="p")track(P[cur.i].pid,"direct")});
+$("#mW").addEventListener("click",()=>{if(cur.t==="p"&&$("#mW").getAttribute("href")!=="#")track(P[cur.i].pid,"whatsapp")});
+(async()=>{
+  try{
+    const[pr,ga,st]=await Promise.all([
+      sbGet("products?select=*&active=eq.true&order=sort_order.asc,created_at.asc"),
+      sbGet("gallery?select=*&active=eq.true&order=sort_order.asc,created_at.asc"),
+      sbGet("site_settings?select=key,value")]);
+    if(!st.length)return; /* banco ainda sem dados: mantém o conteúdo do HTML */
+    applySettings(Object.fromEntries(st.map(r=>[r.key,r.value])));
+    renderProducts(pr);renderGallery(ga);
+  }catch(e){console.warn("Supabase indisponível; usando o conteúdo padrão do HTML.",e)}
+})();
 </script>
 </body>
 </html>
