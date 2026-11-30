@@ -135,7 +135,7 @@ footer a:hover{color:var(--gold)}
 @media(max-width:700px){.fg{grid-template-columns:1fr 1fr}.fg>:first-child{grid-column:1/-1}.sec{padding:4.2rem 0}}
 
 /* WhatsApp flutuante */
-.wa{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:.7rem;height:60px;padding:0 1.15rem;border-radius:99px;background:#25d366;color:#fff;font-weight:600;font-size:.88rem;box-shadow:0 12px 30px rgba(10,60,30,.35);transition:transform .25s,box-shadow .25s}
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(64px,calc(64px + env(safe-area-inset-bottom)));z-index:60;display:flex;align-items:center;gap:.7rem;height:60px;padding:0 1.15rem;border-radius:99px;background:#25d366;color:#fff;font-weight:600;font-size:.88rem;box-shadow:0 12px 30px rgba(10,60,30,.35);transition:transform .25s,box-shadow .25s}
 .wa .ico{width:1.7rem;height:1.7rem;stroke:none}
 .wa:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,60,30,.45)}
 .wa::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #25d366;animation:ping 2.6s ease-out infinite;pointer-events:none}
@@ -336,9 +336,9 @@ body{background-image:radial-gradient(circle at 15% 20%,rgba(217,184,120,.07),tr
 .search-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.search-btn:hover{background:rgba(255,255,255,.12)}
 .cart-btn{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.cart-btn:hover{background:rgba(255,255,255,.12)}.cart-count{position:absolute;top:2px;right:1px;min-width:16px;height:16px;border-radius:9px;background:var(--gold);color:var(--forest);font-size:.62rem;display:grid;place-items:center;padding:0 4px}
 .cart-drawer{position:fixed;inset:0;z-index:110;background:rgba(22,36,26,.3);visibility:hidden;opacity:0;transition:.3s}.cart-drawer.open{visibility:visible;opacity:1}.cart-panel{position:absolute;right:0;top:0;height:100%;width:min(430px,92vw);background:var(--ivory);padding:1.5rem;box-shadow:-20px 0 70px rgba(0,0,0,.25);transform:translateX(100%);transition:.4s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}.cart-drawer.open .cart-panel{transform:none}.cart-head{display:flex;justify-content:space-between;align-items:center}.cart-items{flex:1;overflow:auto;margin:1rem 0}.cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:.7rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line)}.cart-item img{width:64px;height:78px;object-fit:cover;border-radius:14px}.cart-item small{color:var(--moss)}.cart-item button{font-size:.75rem;color:var(--moss)}.cart-footer{border-top:1px solid var(--line);padding-top:1rem}.cart-total{display:flex;justify-content:space-between;font-weight:600;margin-bottom:1rem}.cart-add{margin-top:.8rem;width:100%;justify-content:center}.cart-direct{background:transparent;color:var(--olive);border:1px solid var(--olive)}.cart-direct:hover{background:var(--sand)}.cart-empty{text-align:center;color:var(--moss);padding:3rem 1rem}
-.back-top{position:fixed;right:18px;bottom:92px;z-index:55;width:46px;height:46px;border-radius:50%;background:var(--forest);color:var(--gold);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,visibility .3s,transform .3s;box-shadow:0 12px 30px rgba(0,0,0,.18)}.back-top.on{opacity:1;visibility:visible;transform:none}.back-top:hover{transform:translateY(-3px)}
+.back-top{position:fixed;right:18px;bottom:138px;z-index:55;width:46px;height:46px;border-radius:50%;background:var(--forest);color:var(--gold);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,visibility .3s,transform .3s;box-shadow:0 12px 30px rgba(0,0,0,.18)}.back-top.on{opacity:1;visibility:visible;transform:none}.back-top:hover{transform:translateY(-3px)}
 .toast{box-shadow:0 14px 35px rgba(0,0,0,.2)}
-@media(max-width:760px){.search-btn{width:44px;height:44px}.cart-btn{width:44px;height:44px}.back-top{bottom:88px;right:14px}.search-overlay{padding-top:5.5rem}.search-box{border-radius:24px}}
+@media(max-width:760px){.search-btn{width:44px;height:44px}.cart-btn{width:44px;height:44px}.back-top{bottom:134px;right:14px}.search-overlay{padding-top:5.5rem}.search-box{border-radius:24px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 
 </style>
@@ -382,6 +382,39 @@ body{background-image:radial-gradient(circle at 15% 20%,rgba(217,184,120,.07),tr
   .dlg .pic{aspect-ratio:2.7/4}
   .dlg h3{font-size:1.65rem}
 }
+
+/* ===== ESTOQUE NO SITE (vem do painel: Vendas & Estoque) ===== */
+.card .soldout{position:absolute;left:0;right:0;bottom:0;text-align:center;background:rgba(22,36,26,.85);color:var(--gold);font-size:.72rem;letter-spacing:.18em;padding:.6rem 0;z-index:2}
+.card.out .ph img{filter:brightness(1.3) saturate(.2) contrast(.75);opacity:.6}
+.sz button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:.2rem .9rem}
+.sz button small{font-size:.58rem;letter-spacing:.04em;opacity:.75}
+.sz button:disabled{opacity:.5;cursor:not-allowed;background:transparent}
+.sz button:disabled:not(small){text-decoration:line-through}
+.sz button:disabled small{text-decoration:none;color:#a33b2e;opacity:1}
+.sz.col button{flex-direction:row;gap:.5rem;padding:.25rem 1rem .25rem .3rem;min-height:46px;text-align:left}
+.sz.col .sw{width:34px;height:34px;border-radius:50%;background:var(--sand) center/cover no-repeat;border:1px solid var(--line);flex:none;transition:filter .3s,opacity .3s}
+.sz.col .cn{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.sz.col button.na .sw{filter:brightness(1.3) saturate(.2);opacity:.55}
+.sz.col button.na small{color:#a33b2e;opacity:1}
+.sz.col button.na:not([aria-pressed="true"]){opacity:.75}
+.cwarn{display:flex;gap:.6rem;align-items:flex-start;background:#fbefe9;border:1px solid #e8c7bd;color:#8a3a2c;border-radius:14px;padding:.7rem .9rem;font-size:.85rem;margin-bottom:1rem;animation:cw .35s ease-out}
+@keyframes cw{from{opacity:0;transform:translateY(-6px)}}
+.cwarn[hidden]{display:none}
+#mI{transition:filter .5s,opacity .5s}
+#mI.off{filter:brightness(1.35) saturate(.15) contrast(.7);opacity:.55}
+.dlg .pic .offtag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(246,241,230,.94);color:#8a3a2c;border:1px solid #e8c7bd;padding:.55rem 1.1rem;border-radius:99px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;z-index:2;white-space:nowrap}
+.dlg .pic .offtag[hidden]{display:none}
+.dots{display:flex;gap:.35rem;padding:.6rem .4rem 0;flex-wrap:wrap}
+.dots i{width:22px;height:22px;border-radius:50%;background:var(--sand) center/cover no-repeat;border:1px solid var(--line);cursor:pointer;transition:transform .2s}
+.dots i:hover{transform:scale(1.15)}
+.dots i.na{filter:brightness(1.3) saturate(.2);opacity:.55}
+@media(prefers-reduced-motion:reduce){.cwarn,#mI,.dots i{animation:none;transition:none}}
+#mCol{margin-bottom:1rem}
+.dlg .buy:disabled{opacity:.5;pointer-events:none}
+.cart-qty{display:inline-flex;align-items:center;gap:.5rem;margin:.3rem 0}
+.cart-qty button{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;line-height:1}
+.cart-qty button:disabled{opacity:.35}
+.cart-warn{font-size:.74rem;color:#a33b2e}
 </style>
 </head>
 <body>
@@ -567,24 +600,23 @@ $("#grid").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.c
 document.querySelectorAll("#mos button").forEach((b,i)=>b.onclick=()=>open("g",i));
 
 /* Modal */
-const M=$("#modal");let cur={t:"p",i:0},sz=null,last=null;
+const M=$("#modal");let cur={t:"p",i:0},sz=null,col=null,last=null;
 function info(t,i){
-  if(t==="p"){const p=P[i];return{img:p.img,a:p.n,c:p.cat+" · Delas Carioca",t:p.n,p:p.pr,d:p.d,s:p.s}}
+  if(t==="p"){const p=P[i];return{img:p.img,a:p.n,c:p.cat+" · Delas Carioca",t:p.n,p:p.pr,d:p.d,s:vOf(p)?sizesOf(vOf(p),col):p.s}}
   const g=G[i];return{img:g.img,a:g.n,c:"Inspiração · Delas Carioca",t:g.n,p:"",d:(g.d||"")+" Gostou do estilo? Fale com a gente e encontre peças parecidas.",s:null}}
 function fill(){
-  const d=info(cur.t,cur.i);sz=null;if(cur.t==="p")track(P[cur.i].pid,"view");
+  sz=null;col=null;initCol();const d=info(cur.t,cur.i);if(cur.t==="p")track(P[cur.i].pid,"view");
   $("#mI").src=d.img;$("#mI").alt=d.a;$("#mC").textContent=d.c;$("#mT").textContent=d.t;
   $("#mP").textContent=d.p;$("#mP").style.display=d.p?"block":"none";$("#mD").textContent=d.d;
   $("#mSz").style.display=d.s?"block":"none";
-  const s=$("#mS");s.innerHTML="";(d.s||[]).forEach(z=>{const b=document.createElement("button");b.textContent=z;b.setAttribute("aria-pressed","false");
-    b.onclick=()=>{sz=z;s.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));refresh()};s.appendChild(b)});
+  drawOpts();
   $("#mB").href=ig;refresh();
 }
 /* Mensagem pronta: muda conforme a peça e o tamanho escolhido */
 function msgOf(d){
   if(!d.s)return `Olá! Gostei do look "${d.t}". Podem me ajudar a encontrar peças parecidas?`;
   const preco=/^R/.test(d.p)?` (${d.p})`:"";
-  return `Olá! Tenho interesse na peça "${d.t}"${preco}, tamanho ${sz}. Ainda está disponível?`}
+  return `Olá! Tenho interesse na peça "${d.t}"${preco}, tamanho ${sz}${col?`, cor ${col}`:""}. Ainda está disponível?`}
 function refresh(){
   const d=info(cur.t,cur.i),ok=!d.s||sz;
   $("#mMsg").textContent=ok?msgOf(d):"Escolha um tamanho para montar a sua mensagem.";
@@ -665,15 +697,25 @@ const cartBtn=document.createElement('button');cartBtn.className='cart-btn';cart
 let cart=[];try{cart=JSON.parse(localStorage.getItem('dc-cart')||'[]')}catch(e){}
 const saveCart=()=>{try{localStorage.setItem('dc-cart',JSON.stringify(cart))}catch(e){}};
 function cartCount(){return cart.reduce((a,x)=>a+x.qty,0)}
-function addCart(p,size){track(p.pid,"cart");const key=p.id+'|'+(size||'');const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,id:p.id,name:p.n,price:p.pr,img:p.img,size:size||'',qty:1});saveCart();renderCart();toast('Peça adicionada à sacola.');}
-function renderCart(){document.getElementById('cartCount').textContent=cartCount();const box=document.getElementById('cartItems');if(!cart.length){box.innerHTML='<div class="cart-empty">Sua sacola está vazia.<br>Escolha uma peça para começar.</div>';document.getElementById('cartTotal').textContent='R$ 0,00';document.getElementById('cartWhats').href='#';document.getElementById('cartDirect').href=ig;return}box.innerHTML=cart.map((x,i)=>`<div class="cart-item"><img src="${x.img}" alt=""><div><strong>${x.name}</strong><small>${x.size?'Tamanho '+x.size+' · ':''}${x.price}</small><div><button data-remove="${i}">Remover</button></div></div><strong>${x.qty}x</strong></div>`).join('');const total=cart.reduce((a,x)=>a+(Number(String(x.price).replace(/[^0-9,]/g,'').replace(',','.'))||0)*x.qty,0);document.getElementById('cartTotal').textContent=total?money(total):'Consultar';const msg='Olá! Vim pelo site da Delas Carioca e gostaria de consultar estes itens:\n'+cart.map(x=>`- ${x.name}${x.size?' — tamanho '+x.size:''} (${x.qty}x)`).join('\n');document.getElementById('cartWhats').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`}
-function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartDrawer').setAttribute('aria-hidden','false');renderCart()}
+function addCart(p,size,color){const key=p.id+'|'+(size||'')+'|'+(color||'');const found=cart.find(x=>x.key===key),n=(found?found.qty:0)+1,mx=stockOf(p,size,color);
+  if(mx!==null&&n>mx){toast(mx>0?`Temos apenas ${mx} ${mx===1?"unidade disponível":"unidades disponíveis"}.`:"Este item está esgotado.");return}
+  track(p.pid,"cart");if(found)found.qty++;else cart.push({key,id:p.id,name:p.n,price:p.pr,img:(typeof colorImg==="function"&&colorImg(p,color))||p.img,size:size||'',color:color||'',qty:1});saveCart();renderCart();toast('Peça adicionada à sacola.');}
+function renderCart(){document.getElementById('cartCount').textContent=cartCount();const box=document.getElementById('cartItems');
+  let fix=false;const mxs=cart.map(x=>{const p=P.find(q=>q.id===x.id),mx=p?stockOf(p,x.size,x.color):null;if(mx>0&&x.qty>mx){x.qty=mx;fix=true}return mx});if(fix)saveCart();
+  if(!cart.length){box.innerHTML='<div class="cart-empty">Sua sacola está vazia.<br>Escolha uma peça para começar.</div>';document.getElementById('cartTotal').textContent='R$ 0,00';document.getElementById('cartWhats').href='#';document.getElementById('cartDirect').href=ig;return}
+  box.innerHTML=cart.map((x,i)=>{const mx=mxs[i];return `<div class="cart-item"><img src="${x.img}" alt=""><div><strong>${x.name}</strong><small>${x.size?'Tamanho '+x.size+' · ':''}${x.color?x.color+' · ':''}${x.price}</small><div class="cart-qty"><button data-dec="${i}" aria-label="Diminuir">−</button><span>${x.qty}</span><button data-inc="${i}" aria-label="Aumentar"${mx!==null&&x.qty>=mx?' disabled':''}>+</button></div>${mx===0?'<div class="cart-warn">Esgotado no momento. Remova este item.</div>':''}<div><button data-remove="${i}">Remover</button></div></div><strong>${x.qty}x</strong></div>`}).join('');
+  const total=cart.reduce((a,x)=>a+(Number(String(x.price).replace(/[^0-9,]/g,'').replace(',','.'))||0)*x.qty,0);document.getElementById('cartTotal').textContent=total?money(total):'Consultar';
+  const msg='Olá! Vim pelo site da Delas Carioca e gostaria de consultar estes itens:\n'+cart.map(x=>`- ${x.name}${x.size?' — tamanho '+x.size:''}${x.color?' — cor '+x.color:''} (${x.qty}x)`).join('\n');document.getElementById('cartWhats').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`}
+function openCart(){loadStock().then(()=>renderCart());document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartDrawer').setAttribute('aria-hidden','false');renderCart()}
 function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartDrawer').setAttribute('aria-hidden','true')}
 cartBtn.onclick=openCart;document.getElementById('cartClose').onclick=closeCart;document.getElementById('cartDrawer').addEventListener('click',e=>{if(e.target.id==='cartDrawer')closeCart()});document.getElementById('cartItems').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){cart.splice(+b.dataset.remove,1);saveCart();renderCart()}});
+document.getElementById('cartItems').addEventListener('click',e=>{const b=e.target.closest('[data-inc],[data-dec]');if(!b)return;const inc=b.dataset.inc!==undefined,i=+(inc?b.dataset.inc:b.dataset.dec),x=cart[i];if(!x)return;
+  if(inc){const p=P.find(q=>q.id===x.id),mx=p?stockOf(p,x.size,x.color):null;if(mx!==null&&x.qty+1>mx){toast(`Temos apenas ${mx} ${mx===1?"unidade disponível":"unidades disponíveis"}.`);return}x.qty++}else{x.qty--;if(x.qty<1)cart.splice(i,1)}
+  saveCart();renderCart()});
 
 /* Botão adicionar à sacola no modal */
 const buyBtn=document.createElement('button');buyBtn.className='btn ghost buy';buyBtn.id='mCart';buyBtn.textContent='Adicionar à sacola';document.getElementById('mW').after(buyBtn);
-buyBtn.onclick=()=>{const d=info(cur.t,cur.i);if(cur.t!=='p'){toast('Escolha uma peça da coleção para adicionar à sacola.');return}if(d.s&&!sz){toast('Escolha um tamanho para continuar.');return}addCart(P[cur.i],sz)};
+buyBtn.onclick=()=>{const d=info(cur.t,cur.i);if(cur.t!=='p'){toast('Escolha uma peça da coleção para adicionar à sacola.');return}if(d.s&&!sz){toast('Escolha um tamanho para continuar.');return}addCart(P[cur.i],sz,col)};
 
 /* Back to top */
 const backTop=document.getElementById('backTop');
@@ -697,6 +739,60 @@ renderCart();
 
 
 paint();
+
+
+/* ===== ESTOQUE E CORES (registrados no painel > Vendas & Estoque) =====
+   Peça SEM estoque cadastrado = comportamento antigo (sem limite, sem ESGOTADO).
+   Peça COM estoque: cor/tamanho esgotado não pode ser comprado; a cor esgotada continua
+   visível (foto esbranquiçada + aviso) para o cliente saber que existe, mas está em falta. */
+var STK={},CLR={},preCol=null;
+var SORD=["PP","P","M","G","GG","XG","Único"];
+async function loadStock(){try{
+  const h={apikey:SB_KEY,"Content-Type":"application/json"},
+   [r,c]=await Promise.all([fetch(`${SB_URL}/rest/v1/rpc/get_public_stock`,{method:"POST",headers:h,body:"{}"}),
+    fetch(`${SB_URL}/rest/v1/product_colors?select=product_id,color,image_url,sort_order&order=sort_order.asc`,{headers:h}).catch(()=>null)]);
+  if(c&&c.ok){const m={};(await c.json()).forEach(x=>(m[x.product_id]=m[x.product_id]||[]).push({color:x.color,img:x.image_url||""}));CLR=m}
+  if(r.ok){const m={};(await r.json()).forEach(x=>(m[x.product_id]=m[x.product_id]||[]).push({color:x.color||"",size:x.size||"",stock:+x.stock||0}));STK=m}
+  applyStock()}catch(e){/* sem estoque/cores no banco: site normal */}}
+function vOf(p){return p&&p.pid&&STK[p.pid]&&STK[p.pid].length?STK[p.pid]:null}
+function colorsOf(v){return[...new Set(v.map(x=>x.color))].filter(Boolean)}
+function soldOut(p){const v=vOf(p);return !!v&&v.every(x=>x.stock<=0)}
+function colorNames(p){const n=(CLR[p&&p.pid]||[]).map(x=>x.color),v=vOf(p);if(v)colorsOf(v).forEach(c=>{if(!n.includes(c))n.push(c)});return n}
+function colorImg(p,c){const r=(CLR[p&&p.pid]||[]).find(x=>x.color===c);return(r&&r.img)||p.img}
+function colorStock(p,c){const v=vOf(p);return v?v.filter(x=>x.color===c).reduce((a,x)=>a+x.stock,0):null}
+function sizesOf(v,c){let l=v.filter(x=>x.color===(c||"")||!colorsOf(v).length);if(!l.length)l=v;
+  return[...new Set(l.map(x=>x.size||"Único"))].sort((a,b)=>{const A=SORD.indexOf(a),B=SORD.indexOf(b);return(A<0?50:A)-(B<0?50:B)||a.localeCompare(b)})}
+function stockOf(p,size,color){const v=vOf(p);if(!v)return null;const z=size==="Único"?"":(size||"");return v.filter(x=>x.size===z&&x.color===(color||"")).reduce((a,x)=>a+x.stock,0)}
+function initCol(){const p=cur.t==="p"?P[cur.i]:null;if(!p){col=null;return}const n=colorNames(p);
+  if(!n.length){col=vOf(p)?"":null;return}
+  col=preCol&&n.includes(preCol)?preCol:(n.includes(p.c)&&colorStock(p,p.c)!==0?p.c:(n.find(c=>colorStock(p,c)!==0)||n[0]));preCol=null}
+const colBox=document.createElement("div");colBox.id="mCol";$("#mSz").before(colBox);
+const warnBox=document.createElement("div");warnBox.className="cwarn";warnBox.setAttribute("role","alert");warnBox.hidden=true;$("#mSz").before(warnBox);
+const offTag=document.createElement("span");offTag.className="offtag";offTag.hidden=true;$(".dlg .pic").appendChild(offTag);
+let lastWarn="";
+colBox.onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;col=b.dataset.col;sz=null;drawOpts()};
+function drawOpts(){const d=info(cur.t,cur.i),p=cur.t==="p"?P[cur.i]:null,v=vOf(p),s=$("#mS"),cs=p?colorNames(p):[];
+  if(sz&&v&&stockOf(p,sz,col)<=0)sz=null;
+  colBox.innerHTML=cs.length>=1?`<p class="lb">Escolha a cor</p><div class="sz col">${cs.map(c=>{const n=colorStock(p,c),na=n===0,im=colorImg(p,c);
+    return`<button type="button" data-col="${esc(c)}" aria-pressed="${c===col}"${na?' class="na"':""}><span class="sw" style="background-image:url('${esc(im)}')"></span><span class="cn">${esc(c)}${na?"<small>Esgotada</small>":""}</span></button>`}).join("")}</div>`:"";
+  s.innerHTML="";(d.s||[]).forEach(z=>{const n=v?stockOf(p,z,col):null,b=document.createElement("button");b.type="button";
+    b.innerHTML=esc(z)+(v?`<small>${n<=0?"Esgotado":n<=3?"Restam "+n:"Disponível"}</small>`:"");b.setAttribute("aria-pressed",String(z===sz));if(v&&n<=0)b.disabled=true;
+    b.onclick=()=>{sz=z;[...s.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));refresh()};s.appendChild(b)});
+  // foto da cor escolhida + aviso quando a cor (ou a peça toda) está esgotada
+  const colOut=!!p&&col&&colorStock(p,col)===0,out=!!p&&soldOut(p),off=colOut||out;
+  if(p&&col){const u=colorImg(p,col);if(u&&$("#mI").getAttribute("src")!==u)$("#mI").src=u}
+  $("#mI").classList.toggle("off",off);
+  offTag.hidden=!off;offTag.textContent=out?"Peça esgotada":"Cor esgotada";
+  warnBox.hidden=!off;
+  if(off){warnBox.innerHTML=out?"<span>⚠️</span><span>Esta peça está <b>esgotada</b> no momento. Chame a gente no WhatsApp para saber da reposição.</span>":`<span>⚠️</span><span>A cor <b>${esc(col)}</b> está <b>esgotada</b> no momento. Escolha outra cor ou chame a gente no WhatsApp para saber da reposição.</span>`;
+    const k=p.pid+"|"+col;if(lastWarn!==k){lastWarn=k;toast(out?"Peça esgotada no momento.":`A cor ${col} está esgotada no momento.`)}}else lastWarn="";
+  $("#mC").textContent=d.c+(out?" · ESGOTADO":"");buyBtn.disabled=off;buyBtn.textContent=out?"Esgotado":colOut?"Cor esgotada":"Adicionar à sacola";refresh()}
+function applyStock(){document.querySelectorAll("#grid .card").forEach(el=>{const p=P[el.dataset.i],out=!!p&&soldOut(p);el.classList.toggle("out",out);let b=el.querySelector(".soldout");
+    if(out&&!b){b=document.createElement("span");b.className="soldout";b.textContent="ESGOTADO";el.querySelector(".ph").appendChild(b)}else if(!out&&b)b.remove();
+    const old=el.querySelector(".dots");if(old)old.remove();const cs=p?colorNames(p):[];
+    if(cs.length>1){const dv=document.createElement("div");dv.className="dots";dv.innerHTML=cs.map(c=>`<i data-dot="${esc(c)}" title="${esc(c)}${colorStock(p,c)===0?" (esgotada)":""}"${colorStock(p,c)===0?' class="na"':""} style="background-image:url('${esc(colorImg(p,c))}')"></i>`).join("");
+      dv.onclick=e=>{const i=e.target.closest("[data-dot]");if(i)preCol=i.dataset.dot};el.querySelector(".meta").after(dv)}});
+  if(M.classList.contains("open")&&cur.t==="p"){const p=P[cur.i],n=colorNames(p);if(n.length&&!n.includes(col))initCol();drawOpts()}renderCart()}
 
 /* ===== SUPABASE: conteúdo editável pelo painel (paineladministradordelascarioca.html) ===== */
 /* Se o banco estiver fora do ar, o site continua mostrando o conteúdo escrito neste arquivo. */
@@ -747,10 +843,10 @@ $("#mW").addEventListener("click",()=>{if(cur.t==="p"&&$("#mW").getAttribute("hr
     const[pr,ga,st]=await Promise.all([
       sbGet("products?select=*&active=eq.true&order=sort_order.asc,created_at.asc"),
       sbGet("gallery?select=*&active=eq.true&order=sort_order.asc,created_at.asc"),
-      sbGet("site_settings?select=key,value")]);
+      sbGet("site_settings?select=key,value"),loadStock()]);
     if(!st.length)return; /* banco ainda sem dados: mantém o conteúdo do HTML */
     applySettings(Object.fromEntries(st.map(r=>[r.key,r.value])));
-    renderProducts(pr);renderGallery(ga);
+    renderProducts(pr);renderGallery(ga);applyStock();
   }catch(e){console.warn("Supabase indisponível; usando o conteúdo padrão do HTML.",e)}
 })();
 </script>
